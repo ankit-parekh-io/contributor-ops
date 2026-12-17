@@ -1,0 +1,34 @@
+{
+  "name": "@contributorops/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test src/github/fork-manager.test.ts src/github/executable-patch.test.ts src/patch-queue.test.ts src/hourly.test.ts src/approval-policy.test.ts src/auth/public-routes.test.ts src/db/oauth-state.test.ts src/db/users.integration.test.ts src/storage/repository.test.ts src/auth/route-matrix.integration.test.ts src/auth/hosted-multiuser.integration.test.ts src/billing-entitlements.test.ts src/storage/portfolio-export.test.ts src/middleware/apiError.test.ts src/auth/startup-policy.test.ts src/routes/health.test.ts",
+    "start": "node dist/server.js",
+    "daily": "tsx src/daily.ts",
+    "hourly": "tsx src/hourly.ts",
+    "patch-queue": "tsx src/patch-queue.ts"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.3",
+    "@types/node": "^26.6.6",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
