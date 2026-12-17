@@ -73,7 +73,7 @@ jobs:
           NODE
       - name: Upload sanitized machine-readable evidence
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: contributorops-staging-http-${{ inputs.mode }}-${{ github.run_id }}
           path: ${{ runner.temp }}/staging-acceptance.json
