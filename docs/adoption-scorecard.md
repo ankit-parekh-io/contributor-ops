@@ -14,7 +14,7 @@ This scorecard defines how ContributorOps measures growth without optimizing for
 
 Route:
 
-`https://ankitparekh007.github.io/contributorOps/#/adoption`
+`https://ops-universe-hq.github.io/contributor-ops/#/adoption`
 
 The page reads:
 
@@ -30,7 +30,7 @@ The public page deliberately does not attempt to expose GitHub Traffic data beca
 
 Review weekly:
 
-`https://github.com/AnkitParekh007/contributorOps/graphs/traffic`
+`https://github.com/ops-universe-hq/contributor-ops/graphs/traffic`
 
 Capture the following values in your weekly notes or release retrospective:
 
@@ -111,13 +111,13 @@ Examples:
 ### LinkedIn recruiter launch
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
 ```
 
 ### Developer community launch
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=dev-community&utm_medium=community&utm_campaign=phase5-launch&utm_content=showcase#/showcase
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=dev-community&utm_medium=community&utm_campaign=phase5-launch&utm_content=showcase#/showcase
 ```
 
 ### GitHub README

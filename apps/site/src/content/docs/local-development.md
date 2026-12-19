@@ -6,7 +6,7 @@ ContributorOps can be evaluated locally without a hosted account, production dat
 
 Open:
 
-https://codespaces.new/AnkitParekh007/contributorOps?quickstart=1
+https://codespaces.new/ops-universe-hq/contributor-ops?quickstart=1
 
 The dev container uses Node.js 20, installs dependencies with `npm ci`, forwards the product/API/site ports, and keeps auto-contribution disabled.
 
@@ -28,8 +28,8 @@ Open the forwarded Product UI port (`5173`).
 ### Clone and install
 
 ```bash
-git clone https://github.com/AnkitParekh007/contributorOps.git
-cd contributorOps
+git clone https://github.com/ops-universe-hq/contributor-ops.git
+cd contributor-ops
 npm ci
 ```
 

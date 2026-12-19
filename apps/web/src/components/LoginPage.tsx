@@ -95,11 +95,11 @@ export function LoginPage() {
 
         <p className="login-footer-note">
           By signing in, you agree to the{" "}
-          <a href="https://ankitparekh007.github.io/contributorOps/#/terms" target="_blank" rel="noreferrer">
+          <a href="https://ops-universe-hq.github.io/contributor-ops/#/terms" target="_blank" rel="noreferrer">
             Terms of Service
           </a>{" "}
           and{" "}
-          <a href="https://ankitparekh007.github.io/contributorOps/#/privacy" target="_blank" rel="noreferrer">
+          <a href="https://ops-universe-hq.github.io/contributor-ops/#/privacy" target="_blank" rel="noreferrer">
             Privacy Policy
           </a>.
         </p>

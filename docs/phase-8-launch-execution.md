@@ -8,15 +8,15 @@ The launch objective is **meaningful evaluation**, not manufactured activity. A 
 
 | Audience / intent | Destination |
 | --- | --- |
-| Fastest browser evaluation | `https://ankitparekh007.github.io/contributorOps/#/demo` |
-| Launch overview | `https://ankitparekh007.github.io/contributorOps/#/launch` |
-| Run the real project | `https://ankitparekh007.github.io/contributorOps/#/try` |
-| Engineering evidence | `https://ankitparekh007.github.io/contributorOps/#/showcase` |
-| Recruiter / hiring manager | `https://ankitparekh007.github.io/contributorOps/#/recruiter` |
-| Maintainer / safety review | `https://ankitparekh007.github.io/contributorOps/#/safety` |
-| Contribution path | `https://ankitparekh007.github.io/contributorOps/#/contribute` |
-| Adoption signals | `https://ankitparekh007.github.io/contributorOps/#/adoption` |
-| Source | `https://github.com/AnkitParekh007/contributorOps` |
+| Fastest browser evaluation | `https://ops-universe-hq.github.io/contributor-ops/#/demo` |
+| Launch overview | `https://ops-universe-hq.github.io/contributor-ops/#/launch` |
+| Run the real project | `https://ops-universe-hq.github.io/contributor-ops/#/try` |
+| Engineering evidence | `https://ops-universe-hq.github.io/contributor-ops/#/showcase` |
+| Recruiter / hiring manager | `https://ops-universe-hq.github.io/contributor-ops/#/recruiter` |
+| Maintainer / safety review | `https://ops-universe-hq.github.io/contributor-ops/#/safety` |
+| Contribution path | `https://ops-universe-hq.github.io/contributor-ops/#/contribute` |
+| Adoption signals | `https://ops-universe-hq.github.io/contributor-ops/#/adoption` |
+| Source | `https://github.com/ops-universe-hq/contributor-ops` |
 
 ## Launch truth contract
 

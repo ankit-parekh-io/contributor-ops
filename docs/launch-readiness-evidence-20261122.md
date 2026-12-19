@@ -8,14 +8,14 @@ This is a **point-in-time engineering baseline**, not a report of a community la
 
 | Route | Verified |
 | --- | --- |
-| [Demo](https://ankitparekh007.github.io/contributorOps/#/demo) | Pass |
-| [Launch](https://ankitparekh007.github.io/contributorOps/#/launch) | Pass |
-| [Growth dashboard](https://ankitparekh007.github.io/contributorOps/#/adoption) | Pass |
-| [Share Hub](https://ankitparekh007.github.io/contributorOps/#/share) | Pass |
-| [Recruiter brief](https://ankitparekh007.github.io/contributorOps/#/recruiter) | Pass |
-| [Safety](https://ankitparekh007.github.io/contributorOps/#/safety) | Pass |
-| [Quality](https://ankitparekh007.github.io/contributorOps/#/quality) | Pass |
-| [Contribute](https://ankitparekh007.github.io/contributorOps/#/contribute) | Pass |
+| [Demo](https://ops-universe-hq.github.io/contributor-ops/#/demo) | Pass |
+| [Launch](https://ops-universe-hq.github.io/contributor-ops/#/launch) | Pass |
+| [Growth dashboard](https://ops-universe-hq.github.io/contributor-ops/#/adoption) | Pass |
+| [Share Hub](https://ops-universe-hq.github.io/contributor-ops/#/share) | Pass |
+| [Recruiter brief](https://ops-universe-hq.github.io/contributor-ops/#/recruiter) | Pass |
+| [Safety](https://ops-universe-hq.github.io/contributor-ops/#/safety) | Pass |
+| [Quality](https://ops-universe-hq.github.io/contributor-ops/#/quality) | Pass |
+| [Contribute](https://ops-universe-hq.github.io/contributor-ops/#/contribute) | Pass |
 
 A concurrent site-quality improvement gives the Safety route a native `h1` rather than relying on the first section's `h2`. The smoke run verified the existing live content; deployment of that semantic improvement is separately gated by CI/Pages.
 

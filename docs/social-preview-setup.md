@@ -4,7 +4,7 @@ The public site serves `apps/site/public/og-image.png`, a **1200 × 630 PNG** ex
 
 GitHub's **native repository social preview** is a separate account-level setting that cannot be changed by committing a file. To activate it:
 
-1. Download or locate [`apps/site/public/og-image.png`](https://github.com/AnkitParekh007/contributorOps/blob/main/apps/site/public/og-image.png).
+1. Download or locate [`apps/site/public/og-image.png`](https://github.com/ops-universe-hq/contributor-ops/blob/main/apps/site/public/og-image.png).
 2. Open the repository's **Settings → General → Social preview**.
 3. Upload the PNG and save.
 4. Inspect a shared repository link, plus public-site links to the browser demo and verified case study.

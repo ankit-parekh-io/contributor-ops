@@ -89,7 +89,7 @@ Lead with:
 Recommended destination:
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
 ```
 
 Primary ask: architecture feedback or engineering evaluation.
@@ -123,7 +123,7 @@ Possible publication surfaces:
 Recommended destination:
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=devto&utm_medium=article&utm_campaign=phase5-launch&utm_content=safety-architecture#/showcase
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=devto&utm_medium=article&utm_campaign=phase5-launch&utm_content=safety-architecture#/showcase
 ```
 
 ## Launch wave 4 — developer communities

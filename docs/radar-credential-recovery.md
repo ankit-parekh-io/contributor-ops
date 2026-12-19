@@ -34,7 +34,7 @@ Do not enable unattended execution without reviewing the authored patch queue, r
 
 ## Monitoring after recovery
 
-Review the newest [hourly radar Actions runs](https://github.com/AnkitParekh007/contributorOps/actions/workflows/hourly-oss-radar.yml). Verify:
+Review the newest [hourly radar Actions runs](https://github.com/ops-universe-hq/contributor-ops/actions/workflows/hourly-oss-radar.yml). Verify:
 
 - GitHub API queries no longer return 401;
 - the workflow completes and uploads a usable summary;

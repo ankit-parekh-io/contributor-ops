@@ -18,7 +18,7 @@ export function Hero() {
         <p>Find meaningful GitHub issues, deliver reviewable changes and turn real contributions into career evidence.</p>
         <div className="brand-hero-actions">
           <Link to="/demo" className="button-primary" onClick={() => trackEvent("Hero CTA", { action: "browser_demo" })}>Explore the demo <ArrowRight size={18} aria-hidden="true" /></Link>
-          <a className="button-secondary" href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("Hero CTA", { action: "open_repository" })}><FileCode2 size={18} aria-hidden="true" /> View source</a>
+          <a className="button-secondary" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("Hero CTA", { action: "open_repository" })}><FileCode2 size={18} aria-hidden="true" /> View source</a>
         </div>
         <p className="brand-hero-note"><ShieldCheck size={16} aria-hidden="true" /> Open source · No signup for demo · Policy-gated actions</p>
       </div>

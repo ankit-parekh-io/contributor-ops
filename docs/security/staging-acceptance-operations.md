@@ -24,7 +24,7 @@ Neither staging environment nor project is inferred automatically from other con
 
 ## 2. Execute the manual workflow
 
-Open [GitHub Actions → ContributorOps staging acceptance (manual, fail closed)](https://github.com/AnkitParekh007/contributorOps/actions/workflows/staging-acceptance.yml) and click **Run workflow** on `main`.
+Open [GitHub Actions → ContributorOps staging acceptance (manual, fail closed)](https://github.com/ops-universe-hq/contributor-ops/actions/workflows/staging-acceptance.yml) and click **Run workflow** on `main`.
 
 First run **`public`** and explicitly tick `confirm_staging`. The script refuses missing attestations, unconfigured project references or deployed-commit identity, non-HTTPS/origin URLs and hosts lacking `staging` or `preview`. It also checks `GET /api/meta` reports `mode: hosted`, `hostedWritesEnabled: false`, **the actual Supabase project reference derived from the API's configured canonical `SUPABASE_URL`**, and the exact expected SHA, rather than accidentally verifying an outdated build or another project's backend. A noncanonical/custom Supabase endpoint returns an unverified project reference and fails closed; review such deployments separately before considering them accepted. It does not run automatically for a push, PR or cron event. If GitHub creates an empty environment implicitly, checks fail before network access because required variables are missing.
 

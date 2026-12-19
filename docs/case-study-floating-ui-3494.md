@@ -42,4 +42,4 @@ This is an example of **one verified contribution**. The public browser demo rem
 - [ContributorOps architecture](./architecture.md)
 - [Interactive and standing authorization boundaries](./security-model.md)
 - [Safety policy](./safety-policy.md)
-- [Try the fictional, no-token browser walkthrough](https://ankitparekh007.github.io/contributorOps/#/demo)
+- [Try the fictional, no-token browser walkthrough](https://ops-universe-hq.github.io/contributor-ops/#/demo)

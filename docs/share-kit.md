@@ -4,22 +4,22 @@ Use this file when sharing ContributorOps with developers, maintainers, recruite
 
 For an interactive version with audience-specific copy actions, use:
 
-https://ankitparekh007.github.io/contributorOps/#/share
+https://ops-universe-hq.github.io/contributor-ops/#/share
 
 ## Canonical links
 
-- Live site: https://ankitparekh007.github.io/contributorOps/
-- GitHub repository: https://github.com/AnkitParekh007/contributorOps
-- Engineering showcase: https://ankitparekh007.github.io/contributorOps/#/showcase
-- Contributor onboarding: https://ankitparekh007.github.io/contributorOps/#/contribute
-- Recruiter brief: https://ankitparekh007.github.io/contributorOps/#/recruiter
-- Share hub: https://ankitparekh007.github.io/contributorOps/#/share
-- Adoption dashboard: https://ankitparekh007.github.io/contributorOps/#/adoption
-- Architecture: https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md
-- Safety policy: https://github.com/AnkitParekh007/contributorOps/blob/main/docs/safety-policy.md
-- Adoption scorecard: https://github.com/AnkitParekh007/contributorOps/blob/main/docs/adoption-scorecard.md
-- Launch execution: https://github.com/AnkitParekh007/contributorOps/blob/main/docs/launch-execution.md
-- Distribution playbook: https://github.com/AnkitParekh007/contributorOps/blob/main/docs/distribution-playbook.md
+- Live site: https://ops-universe-hq.github.io/contributor-ops/
+- GitHub repository: https://github.com/ops-universe-hq/contributor-ops
+- Engineering showcase: https://ops-universe-hq.github.io/contributor-ops/#/showcase
+- Contributor onboarding: https://ops-universe-hq.github.io/contributor-ops/#/contribute
+- Recruiter brief: https://ops-universe-hq.github.io/contributor-ops/#/recruiter
+- Share hub: https://ops-universe-hq.github.io/contributor-ops/#/share
+- Adoption dashboard: https://ops-universe-hq.github.io/contributor-ops/#/adoption
+- Architecture: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md
+- Safety policy: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/safety-policy.md
+- Adoption scorecard: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/adoption-scorecard.md
+- Launch execution: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/launch-execution.md
+- Distribution playbook: https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/distribution-playbook.md
 
 ## Verifiable proof to lead with (November 2026)
 
@@ -50,25 +50,25 @@ Use canonical links inside GitHub and project documentation. For deliberate exte
 Format:
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=SOURCE&utm_medium=MEDIUM&utm_campaign=phase5-launch&utm_content=CONTENT#/ROUTE
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=SOURCE&utm_medium=MEDIUM&utm_campaign=phase5-launch&utm_content=CONTENT#/ROUTE
 ```
 
 ### LinkedIn recruiter link
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=linkedin&utm_medium=social&utm_campaign=phase5-launch&utm_content=recruiter-brief#/recruiter
 ```
 
 ### Dev.to architecture link
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=devto&utm_medium=article&utm_campaign=phase5-launch&utm_content=safety-architecture#/showcase
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=devto&utm_medium=article&utm_campaign=phase5-launch&utm_content=safety-architecture#/showcase
 ```
 
 ### Community contributor link
 
 ```text
-https://ankitparekh007.github.io/contributorOps/?utm_source=developer-community&utm_medium=community&utm_campaign=phase5-launch&utm_content=contribute#/contribute
+https://ops-universe-hq.github.io/contributor-ops/?utm_source=developer-community&utm_medium=community&utm_campaign=phase5-launch&utm_content=contribute#/contribute
 ```
 
 Do not put personal identifiers into UTM parameters.

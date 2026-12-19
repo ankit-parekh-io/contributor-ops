@@ -6,7 +6,7 @@ New here? Follow the [first-contribution walkthrough](./docs/first-contribution.
 
 ## Pick your first issue
 
-Start with [good first issues](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Before you begin, check whether an issue already has an open pull request and leave a short note when coordination would help. You can also report a confusing step using the workflow-feedback issue template.
+Start with [good first issues](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Before you begin, check whether an issue already has an open pull request and leave a short note when coordination would help. You can also report a confusing step using the workflow-feedback issue template.
 
 The monorepo contains `apps/site` (public website), `apps/web` (product interface), and `apps/api` (issue discovery, planning, and authorized GitHub actions).
 
@@ -15,8 +15,8 @@ The monorepo contains `apps/site` (public website), `apps/web` (product interfac
 Use Node.js 22+ and npm 10+:
 
 ```bash
-git clone https://github.com/AnkitParekh007/contributorOps.git
-cd contributorOps
+git clone https://github.com/ops-universe-hq/contributor-ops.git
+cd contributor-ops
 npm ci
 npm run dev
 ```

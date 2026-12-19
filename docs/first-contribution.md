@@ -2,29 +2,29 @@
 
 **Start here if this is your first pull request.** You can improve ContributorOps without connecting a GitHub token or running any write-capable automation. This walkthrough goes from a clean checkout to a focused PR using the actual repository commands.
 
-**Time and prerequisites:** Node.js **22 or newer**, npm **10 or newer**, Git, and a GitHub account if you want to submit a PR. GitHub CLI (`gh`) is optional. You can also start in [Codespaces](https://codespaces.new/AnkitParekh007/contributorOps?quickstart=1), which uses the project's dev-container configuration.
+**Time and prerequisites:** Node.js **22 or newer**, npm **10 or newer**, Git, and a GitHub account if you want to submit a PR. GitHub CLI (`gh`) is optional. You can also start in [Codespaces](https://codespaces.new/ops-universe-hq/contributor-ops?quickstart=1), which uses the project's dev-container configuration.
 
 ## 1. Choose a bounded issue and fork
 
-Review [good first issues](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Check comments and open PRs before taking an issue.
+Review [good first issues](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [help wanted](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Check comments and open PRs before taking an issue.
 
 For a **read-only evaluation**, clone the upstream repository:
 
 ```bash
-git clone https://github.com/AnkitParekh007/contributorOps.git
-cd contributorOps
+git clone https://github.com/ops-universe-hq/contributor-ops.git
+cd contributor-ops
 ```
 
 To **submit your own changes**, first use GitHub's **Fork** button and clone your fork:
 
 ```bash
 git clone https://github.com/YOUR_GITHUB_USERNAME/contributorOps.git
-cd contributorOps
-git remote add upstream https://github.com/AnkitParekh007/contributorOps.git
+cd contributor-ops
+git remote add upstream https://github.com/ops-universe-hq/contributor-ops.git
 git remote -v
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username. Do not push your work to the upstream `main` branch. With GitHub CLI, `gh repo fork AnkitParekh007/contributorOps --clone` is an alternative.
+Replace `YOUR_GITHUB_USERNAME` with your actual GitHub username. Do not push your work to the upstream `main` branch. With GitHub CLI, `gh repo fork ops-universe-hq/contributor-ops --clone` is an alternative.
 
 ## 2. Install and run the app
 
@@ -41,7 +41,7 @@ This starts the **React product UI** (`apps/web`) and **Express API** (`apps/api
 npm run site:dev
 ```
 
-With no personal GitHub token configured, you can explore **demo data** and the [browser-only walkthrough](https://ankitparekh007.github.io/contributorOps/#/demo). The browser walkthrough uses fictional example issues, never makes GitHub writes, and does not require sign-in.
+With no personal GitHub token configured, you can explore **demo data** and the [browser-only walkthrough](https://ops-universe-hq.github.io/contributor-ops/#/demo). The browser walkthrough uses fictional example issues, never makes GitHub writes, and does not require sign-in.
 
 If you need real GitHub discovery, see [environment setup](./environment-setup.md). Never commit `.env`, `.env.local`, credentials, or real user data.
 
@@ -98,10 +98,10 @@ git commit -m "docs: clarify first-run environment setup"
 git push -u origin docs/clarify-first-run
 ```
 
-GitHub will offer a **Compare & pull request** link. Set the base repository to `AnkitParekh007/contributorOps` and the base branch to `main`. With GitHub CLI, you can run:
+GitHub will offer a **Compare & pull request** link. Set the base repository to `ops-universe-hq/contributor-ops` and the base branch to `main`. With GitHub CLI, you can run:
 
 ```bash
-gh pr create --repo AnkitParekh007/contributorOps --base main --fill
+gh pr create --repo ops-universe-hq/contributor-ops --base main --fill
 ```
 
 Describe the **problem**, **scope**, **validation actually performed**, and **remaining limitations**. Link the relevant issue if applicable. For screenshots, show the real running interface (not a mockup) and avoid including secrets.

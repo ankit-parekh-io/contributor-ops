@@ -65,7 +65,7 @@ Scheduled workflows do **not** read your local `.env` files.
 
 For GitHub Actions, add secrets in:
 
-[https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions](https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions)
+[https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions](https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions)
 
 Official GitHub docs:
 
@@ -279,7 +279,7 @@ Use one of these approaches:
 - create a second token dedicated to automation
 
 If you use GitHub Actions, add it as a repository secret:
-1. Open [https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions](https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions).
+1. Open [https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions](https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions).
 2. Click `New repository secret`.
 3. Name it:
 
@@ -568,7 +568,7 @@ For `.github/workflows/daily-contributorops.yml`, add these in repository secret
 
 Repository secret screen:
 
-[https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions](https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions)
+[https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions](https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions)
 
 Important rule:
 - scheduled jobs may create planning issues only inside your own `contributorOps` repo

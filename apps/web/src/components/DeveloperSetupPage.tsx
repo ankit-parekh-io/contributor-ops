@@ -192,7 +192,7 @@ export function DeveloperSetupPage({
               <article className="job-card">
                 <strong>GitHub Actions secrets</strong>
                 <p>Use for scheduled workflows such as daily planning.</p>
-                <textarea readOnly value={"1. Open https://github.com/AnkitParekh007/contributorOps/settings/secrets/actions\n2. Create GH_CONTRIBUTOROPS_TOKEN\n3. Store the token there instead of committing it to the repo\n4. Keep CREATE_DAILY_ISSUE scoped to your own contributorOps repo only"} />
+                <textarea readOnly value={"1. Open https://github.com/ops-universe-hq/contributor-ops/settings/secrets/actions\n2. Create GH_CONTRIBUTOROPS_TOKEN\n3. Store the token there instead of committing it to the repo\n4. Keep CREATE_DAILY_ISSUE scoped to your own contributorOps repo only"} />
               </article>
             </div>
           </section>

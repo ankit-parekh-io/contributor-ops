@@ -13,7 +13,7 @@ ContributorOps is built in public, and useful contributions should remain visibl
 
 Use GitHub's contributor graph for the live source of truth:
 
-https://github.com/AnkitParekh007/contributorOps/graphs/contributors
+https://github.com/ops-universe-hq/contributor-ops/graphs/contributors
 
 The project intentionally avoids maintaining a manually ranked leaderboard because contribution quality, review effort, documentation, testing, and maintainer impact are not comparable through commit counts alone.
 

@@ -50,8 +50,8 @@ Pull requests to `main` validate:
 
 The full repository contains ADRs for the main decisions:
 
-- [ADR-0001: Human-approved external GitHub writes](https://github.com/AnkitParekh007/contributorOps/blob/main/docs/adr/0001-human-approved-external-writes.md)
-- [ADR-0002: Local-first persistence for the MVP](https://github.com/AnkitParekh007/contributorOps/blob/main/docs/adr/0002-local-first-mvp-persistence.md)
-- [ADR-0003: GitHub Pages for the public site](https://github.com/AnkitParekh007/contributorOps/blob/main/docs/adr/0003-github-pages-public-site.md)
+- [ADR-0001: Human-approved external GitHub writes](https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/adr/0001-human-approved-external-writes.md)
+- [ADR-0002: Local-first persistence for the MVP](https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/adr/0002-local-first-mvp-persistence.md)
+- [ADR-0003: GitHub Pages for the public site](https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/adr/0003-github-pages-public-site.md)
 
-For diagrams, production evolution, and the complete architecture narrative, read the [repository architecture document](https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md).
+For diagrams, production evolution, and the complete architecture narrative, read the [repository architecture document](https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md).

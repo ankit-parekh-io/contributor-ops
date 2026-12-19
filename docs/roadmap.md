@@ -40,4 +40,4 @@ This roadmap distinguishes what is public and implemented from work that is stil
 - [Verified Floating UI merged PR case study](./case-study-floating-ui-3494.md)
 - [Authorization model](./security-model.md)
 - [Distribution operating system](./phase-9-growth-operating-system.md)
-- [Roadmap issues](https://github.com/AnkitParekh007/contributorOps/issues)
+- [Roadmap issues](https://github.com/ops-universe-hq/contributor-ops/issues)

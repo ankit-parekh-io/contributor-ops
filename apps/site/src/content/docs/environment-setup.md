@@ -103,4 +103,4 @@ VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 
 Read the full repository guide here:
 
-[docs/environment-setup.md](https://github.com/AnkitParekh007/contributorOps/blob/main/docs/environment-setup.md)
+[docs/environment-setup.md](https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/environment-setup.md)

@@ -48,7 +48,7 @@ The script currently checks:
 - JSX image elements include an `alt` attribute
 - JSX button elements declare an explicit `type`
 - the Site build output exists
-- production assets retain the `/contributorOps/` GitHub Pages base path
+- production assets retain the `/contributor-ops/` GitHub Pages base path
 - no accidental root-relative `/assets` output is emitted
 
 These checks are deliberately deterministic and run without external credentials.
@@ -84,7 +84,7 @@ npm run site:lighthouse
 That command:
 
 1. builds the Site
-2. prepares a local directory that mirrors the real GitHub Pages `/contributorOps/` base path
+2. prepares a local directory that mirrors the real GitHub Pages `/contributor-ops/` base path
 3. runs pinned Lighthouse CI `0.15.0`
 4. fails when any configured category falls below its budget
 
@@ -183,6 +183,6 @@ Before merging a quality-sensitive change, confirm:
 
 The public Quality page is available at:
 
-`https://ankitparekh007.github.io/contributorOps/#/quality`
+`https://ops-universe-hq.github.io/contributor-ops/#/quality`
 
 It summarizes only currently enforced gates and explicitly states what those gates do not prove.

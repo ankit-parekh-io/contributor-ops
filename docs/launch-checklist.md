@@ -47,7 +47,7 @@ Verify these deployed routes after the launch PR reaches `main`:
 - [x] citation metadata
 - [x] adoption scorecard
 - [ ] add/update GitHub repository description in Settings/About
-- [ ] set repository website to `https://ankitparekh007.github.io/contributorOps/`
+- [ ] set repository website to `https://ops-universe-hq.github.io/contributor-ops/`
 - [ ] add repository topics in Settings/About
 - [ ] upload the repository social preview image in Settings → General → Social preview
 

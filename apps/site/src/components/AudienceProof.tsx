@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { BriefcaseBusiness, Code2, GitFork, GitBranch as Github, ShieldCheck, Sparkles } from "lucide-react";
 
-const REPO_URL = "https://github.com/AnkitParekh007/contributorOps";
+const REPO_URL = "https://github.com/ops-universe-hq/contributor-ops";
 
 const AUDIENCES = [
 	{
