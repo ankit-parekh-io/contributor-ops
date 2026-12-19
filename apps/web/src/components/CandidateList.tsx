@@ -4,6 +4,8 @@ import type { IssueCandidate } from "../types";
 interface CandidateListProps {
   issues: IssueCandidate[];
   selectedId: string | null;
+  hasSearched: boolean;
+  isLoading: boolean;
   onSelect: (issue: IssueCandidate) => void;
 }
 
@@ -11,7 +13,7 @@ function difficultyClassName(difficulty: IssueCandidate["difficulty"]) {
   return difficulty.replace(/\s+/g, "-");
 }
 
-export function CandidateList({ issues, selectedId, onSelect }: CandidateListProps) {
+export function CandidateList({ issues, selectedId, hasSearched, isLoading, onSelect }: CandidateListProps) {
   return (
     <section className="panel">
       <div className="panel-header">
@@ -21,7 +23,9 @@ export function CandidateList({ issues, selectedId, onSelect }: CandidateListPro
         </div>
       </div>
 
-      <div className="table-shell">
+      {issues.length === 0 ? (
+        <p className="empty-note" role="status">{isLoading ? "Finding contribution opportunities…" : hasSearched ? "No matching opportunities. Try widening your filters." : "Generate a daily plan to discover opportunities."}</p>
+      ) : <div className="table-shell">
         <table className="issue-table">
           <thead>
             <tr>
@@ -42,14 +46,14 @@ export function CandidateList({ issues, selectedId, onSelect }: CandidateListPro
                 onClick={() => onSelect(issue)}
               >
                 <td>
-                  <button type="button" className="table-link">
+                  <button type="button" className="table-link" aria-label={`Select ${issue.issueTitle} in ${issue.repoFullName}`} aria-pressed={issue.id === selectedId}>
                     {issue.repoFullName}
                   </button>
                 </td>
                 <td>
                   <div className="issue-title-cell">
                     <span>{issue.issueTitle}</span>
-                    <a href={issue.issueUrl} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>
+                    <a href={issue.issueUrl} target="_blank" rel="noreferrer" aria-label={`Open ${issue.issueTitle} on GitHub (new tab)`} onClick={(event) => event.stopPropagation()}>
                       <ArrowUpRight size={14} />
                     </a>
                   </div>
@@ -83,7 +87,7 @@ export function CandidateList({ issues, selectedId, onSelect }: CandidateListPro
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </section>
   );
 }

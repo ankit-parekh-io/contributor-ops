@@ -1,3 +1,4 @@
+import "./accessibility.css";
 import { useEffect, useMemo, useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { LoginPage } from "./components/LoginPage";
@@ -306,6 +307,7 @@ function Workspace() {
   const [usage, setUsage] = useState<UsageSnapshot>(emptyUsage());
   const [pricing, setPricing] = useState<PricingTier[]>([]);
   const [issues, setIssues] = useState<IssueCandidate[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
   const [dailyPlan, setDailyPlan] = useState<DailyPlan | null>(null);
   const [portfolio, setPortfolio] = useState<PortfolioEntry[]>([]);
@@ -356,14 +358,15 @@ function Workspace() {
       apiClient.health(),
       apiClient.getDailyPlan(),
       apiClient.getPortfolio(),
-      apiClient.getContributionRuns(),
       apiClient.getPricing(),
       apiClient.getControlMode(),
       apiClient.getBilling(),
       apiClient.getUsage(),
       apiClient.getGithubStatus()
     ])
-      .then(([health, plan, entries, runs, pricingResponse, controls, billingResponse, usageResponse, githubStatus]) => {
+      .then(async ([health, plan, entries, pricingResponse, controls, billingResponse, usageResponse, githubStatus]) => {
+        const runs = billingResponse.entitlements.features["approved-auto-contribute"]
+          ? await apiClient.getContributionRuns() : [];
         setGithubConnected(githubStatus.connected);
         setModeLabel(health.mode === "hosted" ? "hosted read-only" : health.mode === "github" ? "live GitHub mode" : "demo mode");
         setMode(health.mode);
@@ -426,6 +429,7 @@ function Workspace() {
       if (!isSupabaseEnabled) setMode(result.mode);
       setGithubConnected(result.mode === "github");
       setIssues(result.issues);
+      setHasSearched(true);
       setSelectedIssueId(result.issues[0]?.id ?? null);
       setDailyPlan(result.dailyPlan);
       setPlanningIssueMessage("");
@@ -503,14 +507,24 @@ function Workspace() {
   };
 
   const persistPortfolioEntry = async (entry: PortfolioEntry) => {
-    const updated = await apiClient.updatePortfolio(entry.id, entry);
-    setPortfolio((current) => current.map((item) => (item.id === updated.id ? updated : item)));
-    setSelectedPortfolioId(updated.id);
+    setError("");
+    try {
+      const updated = await apiClient.updatePortfolio(entry.id, entry);
+      setPortfolio((current) => current.map((item) => (item.id === updated.id ? updated : item)));
+      setSelectedPortfolioId(updated.id);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Failed to save portfolio entry.");
+    }
   };
 
   const deletePortfolioEntry = async (id: string) => {
-    await apiClient.deletePortfolio(id);
-    await refreshPortfolio();
+    setError("");
+    try {
+      await apiClient.deletePortfolio(id);
+      await refreshPortfolio();
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Failed to delete portfolio entry.");
+    }
   };
 
   const createPlanningIssue = async () => {
@@ -842,6 +856,7 @@ function Workspace() {
   return (
     <div className="app-shell">
       <div className="app-grid">
+        <a className="workspace-skip-link" href="#workspace-main" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-main")?.focus(); }}>Skip to workspace</a>
         <aside className="sidebar">
           <div className="sidebar-top">
             <div className="sidebar-brand">
@@ -864,6 +879,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "dashboard" ? "active" : ""}`}
+                  aria-current={activePage === "dashboard" ? "page" : undefined}
                   onClick={() => navigateToPage("dashboard")}
                 >
                   <LayoutDashboard size={16} />
@@ -872,6 +888,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "auto-contribute" ? "active" : ""}`}
+                  aria-current={activePage === "auto-contribute" ? "page" : undefined}
                   onClick={() => navigateToPage("auto-contribute")}
                 >
                   <Bot size={16} />
@@ -880,6 +897,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "proof-of-work" ? "active" : ""}`}
+                  aria-current={activePage === "proof-of-work" ? "page" : undefined}
                   onClick={() => navigateToPage("proof-of-work")}
                 >
                   <BriefcaseBusiness size={16} />
@@ -888,6 +906,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "pricing" ? "active" : ""}`}
+                  aria-current={activePage === "pricing" ? "page" : undefined}
                   onClick={() => navigateToPage("pricing")}
                 >
                   <BadgeDollarSign size={16} />
@@ -896,6 +915,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "team-radar" ? "active" : ""}`}
+                  aria-current={activePage === "team-radar" ? "page" : undefined}
                   onClick={() => navigateToPage("team-radar")}
                 >
                   <Radar size={16} />
@@ -904,6 +924,7 @@ function Workspace() {
                 <button
                   type="button"
                   className={`sidebar-nav-button ${activePage === "developer-setup" ? "active" : ""}`}
+                  aria-current={activePage === "developer-setup" ? "page" : undefined}
                   onClick={() => navigateToPage("developer-setup")}
                 >
                   <BookOpen size={16} />
@@ -991,8 +1012,8 @@ function Workspace() {
           </div>
         </aside>
 
-        <main className="main-content">
-          <DemoModeBanner show={billing.plan === "free" && mode === "demo"} />
+        <main className="main-content" id="workspace-main" tabIndex={-1}>
+          <DemoModeBanner show={mode === "demo"} />
           <section className="workspace-header">
             <div className="workspace-header-copy">
               <span className="workspace-header-label">{currentPageMeta.label}</span>
@@ -1016,7 +1037,7 @@ function Workspace() {
           </section>
 
           {error ? (
-            <section className="alert-banner">
+            <section className="alert-banner" role="alert">
               <AlertTriangle size={18} />
               <span>{error}</span>
             </section>
@@ -1049,6 +1070,8 @@ function Workspace() {
                   <CandidateList
                     issues={issues}
                     selectedId={selectedIssueId}
+                    hasSearched={hasSearched}
+                    isLoading={isLoading}
                     onSelect={(issue) => setSelectedIssueId(issue.id)}
                   />
                   <ContributionModePanel
@@ -1170,6 +1193,7 @@ function Workspace() {
               pricing={pricing}
               usage={usage}
               isLoading={isLoading}
+              mockBillingAllowed={!isSupabaseEnabled && mode !== "hosted"}
               onSelectPlan={selectPlan}
             />
           ) : null}

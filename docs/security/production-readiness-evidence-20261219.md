@@ -56,3 +56,30 @@ HOLD. A first-party HTTPS staging origin/deployment, two real accounts, OAuth
 negative scenarios, live issue discovery and hosted workflow evidence, accessibility
 audit, operational monitoring, backup/restore and rollback evidence remain required.
 Do not re-enable Actions, scheduled jobs, GitHub writes or payment features.
+
+### Local workspace acceptance follow-up
+
+- Fixed free-tier startup requesting an entitlement-restricted contribution-run
+  endpoint, and a cold-start demo JSON race. Demo reads no longer create
+  fallback files; atomic file replacement prevents partial JSON visibility.
+  This does not make concurrent read-modify-write operations transactional.
+- Added status/empty-state, keyboard skip navigation, reduced-motion and form
+  label improvements; hosted pricing does not offer mock plan switches.
+- 63 API tests passed, including a fresh-storage/concurrent atomic-write
+  regression. The compiled API and workspace were exercised in a disposable
+  loopback fixture with no GitHub token, no external network requests from
+  the browser and no live payment or GitHub mutation.
+- Reusable workspace acceptance: `scripts/workspace-browser-acceptance.cjs`.
+  It requires Playwright, axe-core and a fresh local demo server. Optional
+  environment variables: PLAYWRIGHT_MODULE, AXE_MODULE, CHROMIUM_PATH and
+  WORKSPACE_ACCEPTANCE_URL. Use only a disposable copy of compiled
+  apps/api/dist and apps/web/dist, with a linked node_modules and empty data/
+  directory, run with a clean environment (STORAGE_MODE=demo, PORT=4190,
+  API_HOST=127.0.0.1). The test mutates and deletes synthetic data only.
+- No existing Railway project was available to reuse; no new hosting was
+  created. The external HTTPS/OAuth, payment, monitoring, recovery and
+  production certification gates remain HOLD.
+- Final browser rerun: 11/11 functional/viewport/denial checks passed, zero
+  JavaScript page errors, and zero axe WCAG 2/2.1 A/AA violations on the four
+  scanned states (dashboard, pricing, portfolio editor, proof of work).
+  This is not a full accessibility certification.

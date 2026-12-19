@@ -7,6 +7,7 @@ interface PricingPageProps {
   pricing: PricingTier[];
   usage: UsageSnapshot;
   isLoading: boolean;
+  mockBillingAllowed: boolean;
   onSelectPlan: (plan: BillingState["plan"]) => void;
 }
 
@@ -16,6 +17,7 @@ export function PricingPage({
   pricing,
   usage,
   isLoading,
+  mockBillingAllowed,
   onSelectPlan
 }: PricingPageProps) {
   return (
@@ -24,12 +26,11 @@ export function PricingPage({
         <div className="hero-copy">
           <div className="eyebrow-row">
             <span className="eyebrow">Pricing</span>
-            <span className="mode-pill">mock billing</span>
+            <span className="mode-pill">{mockBillingAllowed ? "mock billing" : "payments unavailable"}</span>
           </div>
           <h1>ContributorOps helps developers turn open-source contributions into job-ready proof of work.</h1>
           <p>
-            Upgrade plans, test entitlements locally, and keep the code ready for Stripe or Lemon
-            Squeezy later without wiring real payments yet.
+            {mockBillingAllowed ? "Switch mock plans to test entitlements locally. No real payments are processed." : "Subscription changes are unavailable until verified billing is enabled."}
           </p>
         </div>
         <div className="mission-card">
@@ -81,10 +82,10 @@ export function PricingPage({
                 <button
                   type="button"
                   className={active ? "secondary-button full-width" : "primary-button full-width"}
-                  disabled={active || isLoading}
+                  disabled={active || isLoading || !mockBillingAllowed}
                   onClick={() => onSelectPlan(tier.plan)}
                 >
-                  {active ? "Current plan" : `Switch to ${tier.name}`}
+                  {active ? "Current plan" : mockBillingAllowed ? `Switch to ${tier.name}` : "Unavailable"}
                 </button>
               </article>
             );

@@ -117,6 +117,7 @@ export function ContributionModePanel({
                 <p>{change.rationale}</p>
                 <textarea
                   rows={10}
+                  aria-label={"Proposed content for " + change.path}
                   value={change.content}
                   onChange={(event) => {
                     const nextChanges = proposal.suggestedChanges.map((entry, changeIndex) =>

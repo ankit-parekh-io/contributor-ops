@@ -65,6 +65,7 @@ export function ControlModePanel({
               type="button"
               className={`mode-card ${active ? "active" : ""}`}
               disabled={isUpdating}
+              aria-pressed={active}
               onClick={() => onChangeMode(level.value)}
             >
               <div className="info-card-title">

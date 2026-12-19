@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { withUserContext } from "../auth/request-context.js";
 import { getSupabaseAdmin } from "../db/client.js";
-import { makeHostedStorageRepository } from "./repository.js";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { makeDemoStorageRepository, makeHostedStorageRepository } from "./repository.js";
 
 function fakeDatabase() {
   const rows = new Map<string, unknown>();
@@ -74,3 +77,23 @@ test("unknown storage keys and fixed demo identity fail closed", async () => {
 });
 
 const fakeDatabaseShared = fakeDatabase();
+
+test("cold demo reads and concurrent writes always expose complete JSON", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "contributor-demo-"));
+  try {
+    const file = path.join(dir, "usage.json");
+    const repo = makeDemoStorageRepository({ usage: file });
+    const fallback = { value: "fallback" };
+    assert.deepEqual(await Promise.all(Array.from({ length: 20 }, () => repo.read("usage", fallback))), Array(20).fill(fallback));
+    await assert.rejects(fs.stat(file), { code: "ENOENT" });
+    const payload = { value: "x".repeat(100_000) };
+    await Promise.all(Array.from({ length: 30 }, async () => {
+      await repo.write("usage", payload);
+      assert.deepEqual(await repo.read("usage", fallback), payload);
+    }));
+    assert.deepEqual(await fs.readdir(dir), ["usage.json"]);
+    await assert.rejects(repo.read("constructor", fallback), /Unrecognized/);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

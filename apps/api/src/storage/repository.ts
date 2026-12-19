@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import { config } from "../config.js";
 import { requireRequestUserId } from "../auth/request-context.js";
 import { getSupabaseAdmin } from "../db/client.js";
@@ -20,9 +21,10 @@ const paths: Record<string, string> = {
   usage: config.usagePath,
 };
 
-const demoRepository: StorageRepository = {
+export function makeDemoStorageRepository(localPaths: Record<string, string> = paths): StorageRepository {
+  return {
   async read<T>(key: string, fallback: T): Promise<T> {
-    const filePath = paths[key];
+    const filePath = Object.hasOwn(localPaths, key) ? localPaths[key] : undefined;
     if (!filePath) throw new Error("Unrecognized local state key");
     await fs.mkdir(path.dirname(filePath), { recursive: true });
     try {
@@ -30,18 +32,28 @@ const demoRepository: StorageRepository = {
       return JSON.parse(raw) as T;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-      await fs.writeFile(filePath, JSON.stringify(fallback, null, 2), "utf8");
+      // Reads must not overwrite state created concurrently by another request.
       return fallback;
     }
   },
   async write<T>(key: string, value: T): Promise<T> {
-    const filePath = paths[key];
+    const filePath = Object.hasOwn(localPaths, key) ? localPaths[key] : undefined;
     if (!filePath) throw new Error("Unrecognized local state key");
     await fs.mkdir(path.dirname(filePath), { recursive: true });
-    await fs.writeFile(filePath, JSON.stringify(value, null, 2), "utf8");
+    // Write next to the destination, then atomically publish the complete JSON.
+    // This prevents readers seeing truncated files, not lost read-modify-write updates.
+    const temporary = filePath + "." + randomUUID() + ".tmp";
+    try {
+      await fs.writeFile(temporary, JSON.stringify(value, null, 2), { encoding: "utf8", mode: 0o600, flag: "wx" });
+      await fs.rename(temporary, filePath);
+    } finally {
+      await fs.rm(temporary, { force: true });
+    }
     return value;
   },
-};
+  };
+}
+const demoRepository = makeDemoStorageRepository();
 
 export function makeHostedStorageRepository(dbFactory: () => ReturnType<typeof getSupabaseAdmin> = getSupabaseAdmin): StorageRepository {
   return {

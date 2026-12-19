@@ -49,6 +49,7 @@ export function PortfolioTracker({
                 key={entry.id}
                 type="button"
                 className={`portfolio-item ${selectedEntry?.id === entry.id ? "active" : ""}`}
+                aria-pressed={selectedEntry?.id === entry.id}
                 onClick={() => onSelect(entry)}
               >
                 <strong>{entry.selectedRepo}</strong>
@@ -100,9 +101,10 @@ export function PortfolioTracker({
               </label>
             </div>
 
-            <label>
+            <label htmlFor="portfolio-notes">
               Notes
               <textarea
+                id="portfolio-notes"
                 rows={3}
                 value={selectedEntry.notes}
                 onChange={(event) => onChange({ ...selectedEntry, notes: event.target.value })}
@@ -110,10 +112,11 @@ export function PortfolioTracker({
             </label>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ color: "var(--muted)", fontSize: "0.9em" }}>Interview story</span>
-              <CopyButton text={selectedEntry.interviewStarStory} label="Resume Bullet" />
+              <label htmlFor="portfolio-interview-story" style={{ color: "var(--muted)", fontSize: "0.9em" }}>Interview story</label>
+              <CopyButton text={selectedEntry.interviewStarStory} label="Interview story" />
             </div>
             <textarea
+              id="portfolio-interview-story"
               rows={3}
               value={selectedEntry.interviewStarStory}
               onChange={(event) =>

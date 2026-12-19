@@ -27,6 +27,7 @@ function renderChipGroup(
             key={option}
             type="button"
             className={`filter-chip ${selected.includes(option) ? "active" : ""}`}
+            aria-pressed={selected.includes(option)}
             onClick={() => onToggle(option)}
           >
             {option}
@@ -73,8 +74,9 @@ export function DiscoveryControls({ filters, isLoading, onChange, onGenerate }: 
       )}
 
       <div className="filter-group">
-        <span>Target role</span>
+        <label htmlFor="discovery-target-role">Target role</label>
         <select
+          id="discovery-target-role"
           value={filters.targetRole || "Backend Engineer"}
           onChange={(event) => onChange({ ...filters, targetRole: event.target.value as DiscoveryFilters["targetRole"] })}
         >
