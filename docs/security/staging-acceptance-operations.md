@@ -22,7 +22,19 @@ There are two explicit modes. **Public** executes strictly non-mutating public H
 
 Neither staging environment nor project is inferred automatically from other connected services.
 
-## 2. Execute the manual workflow
+## 2. Execute acceptance locally (release HOLD)
+
+**GitHub Actions is disabled until maintainer approval. Do not enable or trigger it.**
+Use the same acceptance script locally with the required staging environment variables
+set through a secure environment, not committed files. Set
+`STAGING_ATTESTATION=I_CONFIRM_ISOLATED_CONTRIBUTOROPS_STAGING`,
+`STAGING_MODE=public` and the origin, approved domain, project ref and expected SHA
+from step 1, then run `node scripts/staging-acceptance.mjs`. For a separate
+two-user run, set `STAGING_MODE=two-user`,
+`STAGING_MUTATION_APPROVAL=ALLOW_TEMPORARY_TEST_CONTROL_MODE_ONLY` and the two
+short-lived test-only tokens. Never include tokens in output or source.
+
+### Preserved workflow procedure (only after future explicit approval)
 
 Open [GitHub Actions → ContributorOps staging acceptance (manual, fail closed)](https://github.com/ops-universe-hq/contributor-ops/actions/workflows/staging-acceptance.yml) and click **Run workflow** on `main`.
 

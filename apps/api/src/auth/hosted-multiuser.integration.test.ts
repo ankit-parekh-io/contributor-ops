@@ -51,6 +51,7 @@ function fakeSupabase() {
         return send(201, []);
       }
     }
+    if (url.pathname === "/rest/v1/users") return send(200, []);
     if (url.pathname === "/rest/v1/subscriptions") {
       const user = takeUserId();
       return send(200, { user_id: user, plan: "free", status: "active", stripe_subscription_id: null });
@@ -101,6 +102,9 @@ test("two real HTTP sessions isolate tenant state and reject mock paid plans and
     }
     assert.ok(ready, "Hosted API failed to start");
     assert.equal((await call("/api/health")).status, 200);
+    const dbReady = await call("/api/ready");
+    assert.equal(dbReady.status, 200);
+    assert.deepEqual(await dbReady.json(), { ready: true });
     // Public metadata must not misidentify hosted as demo or advertise writes
     // that are deliberately disabled by the hosted policy gate.
     const metaResponse = await call("/api/meta");

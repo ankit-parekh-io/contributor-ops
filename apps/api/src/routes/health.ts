@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { buildEntitlements, getBillingState, getUsageSnapshot } from "../billing.js";
 import { config } from "../config.js";
+import { getSupabaseAdmin } from "../db/client.js";
 import { readControlMode } from "../storage.js";
 
 const router = Router();
@@ -47,6 +48,38 @@ router.get("/health", async (_req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+
+// Keep readiness separate from liveness. A failed dependency must not appear
+// healthy to a deployment controller, and no tenant data or provider error is returned.
+let readinessCache: { ready: boolean; checkedAt: number } | undefined;
+let inFlight: Promise<boolean> | undefined;
+
+async function checkDatabaseReady(): Promise<boolean> {
+  if (readinessCache && Date.now() - readinessCache.checkedAt < 5000) {
+    return readinessCache.ready;
+  }
+  if (!inFlight) {
+    inFlight = (async () => {
+      let ready = false;
+      try {
+        const { error } = await getSupabaseAdmin().from("users")
+          .select("id").limit(1).abortSignal(AbortSignal.timeout(3000));
+        ready = !error;
+      } catch {
+        // Fail closed; provider details are deliberately omitted.
+      }
+      readinessCache = { ready, checkedAt: Date.now() };
+      return ready;
+    })().finally(() => { inFlight = undefined; });
+  }
+  return inFlight;
+}
+
+router.get("/ready", async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const ready = config.storageMode === "demo" || await checkDatabaseReady();
+  res.status(ready ? 200 : 503).json({ ready });
 });
 
 router.get("/meta", (_req, res) => {

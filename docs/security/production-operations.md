@@ -1,0 +1,59 @@
+# ContributorOps production operations and release HOLD
+
+This runbook is for owner-controlled staging/production hosting only. GitHub Actions
+is disabled by the maintainer until all phases pass and explicit reactivation
+approval is given. Do not trigger workflows, automate GitHub external writes,
+schedule discovery or enable payments. Use local build/test commands.
+
+## Local release checks
+
+Run in a clean checkout with Node 22 or an explicitly supported newer version:
+`npm ci`, `npm run test:api`, `node --test scripts/staging-acceptance.test.mjs`,
+`npm run typecheck`, `npm run build:all`, `node scripts/site-quality.mjs`,
+`npm run growth:quality`, and `npm run security:audit:runtime`.
+For website browser acceptance use a loopback-only static preview at the Pages
+base path. Install Playwright outside the committed dependency tree, or use an
+existing installation. Run `node scripts/site-browser-acceptance.cjs` with
+`SITE_ACCEPTANCE_URL` set to the local preview URL and optionally
+`PLAYWRIGHT_MODULE` / `CHROMIUM_PATH`. The runner rejects non-loopback origins
+and blocks third-party requests. Verify its full report; browser smoke coverage
+is not equivalent to a WCAG audit or hosted account acceptance.
+
+## Service configuration and monitoring
+
+- Use same-site, owner-controlled HTTPS origins and the designated staging
+  project; configure server-side secrets in the deployment secret store.
+- `GET /api/health` = liveness; `GET /api/ready` = readiness (200 only when
+  the hosted database probe succeeds; otherwise 503). Readiness checks use a
+  bounded database request, coalesce concurrent checks and cache for five seconds.
+  Never include credentials, tenant data or provider errors in probes.
+- Monitor liveness, readiness, HTTP 5xx proportion and latency. Proposed initial
+  alerts: two consecutive failed probes, 5xx > 1% over 5 minutes with at least
+  20 requests, p95 latency > 2 seconds over 5 minutes. Validate thresholds in
+  staging and tune based on actual traffic; these are not measured SLAs.
+- Keep structured logs with request IDs, route paths and statuses. No auth headers,
+  cookies, bodies, OAuth queries or raw provider errors. Define restricted access
+  and a 14-day initial staging retention policy with the hosting owner.
+- Confirm deployed SHA through `/api/meta` and verify readiness before traffic.
+  On SIGTERM/SIGINT the server closes idle connections and allows active requests
+  up to 15 seconds to finish before a nonzero forced shutdown.
+
+## Rollback and backup gates
+
+1. Record last known-good app SHA, deployment image/artifact digest, Supabase
+   migration history, environment variable names (not values), and owner.
+2. Before a schema change, verify restore capability and the existing backup
+   policy on the isolated project. Free tiers may not include automated backups;
+   document actual backup/restore capability, never assume it.
+3. If readiness or authorization fails, stop rollout, route no additional
+   traffic, redeploy the exact prior artifact, and rerun health/readiness,
+   metadata, authentication, and tenant-isolation probes.
+4. Never apply a destructive reverse migration automatically. If old app
+   compatibility fails, keep hosted access on HOLD and obtain a reviewed
+   forward fix or verified backup restore procedure. Test restore in isolation.
+5. Capture observed timestamps, status codes, previous/current SHAs, backup
+   receipt, restore result and sign-off. Do not record credentials or private data.
+
+These are implementation and operator procedures, not evidence of a deployed
+monitoring service, an exercised hosted rollback or a successful backup restore.
+All three still require actual staging acceptance before release.

@@ -58,7 +58,7 @@ async function launch(mode: "demo" | "supabase"): Promise<{
 test("demo mode keeps public endpoints accessible and uses local-only identity", async () => {
   const api = await launch("demo");
   try {
-    for (const endpoint of ["/api/health", "/api/pricing", "/api/meta", "/api/launch-offer", "/api/control-mode", "/api/billing", "/api/portfolio", "/api/github/status", "/api/waitlist/stats"]) {
+    for (const endpoint of ["/api/health", "/api/ready", "/api/pricing", "/api/meta", "/api/launch-offer", "/api/control-mode", "/api/billing", "/api/portfolio", "/api/github/status", "/api/waitlist/stats"]) {
       const response = await fetch(api.url + endpoint);
       assert.equal(response.status, 200, endpoint);
     }
@@ -91,6 +91,9 @@ test("Supabase mode returns public health/pricing but rejects anonymous and inva
     for (const endpoint of ["/api/health", "/api/pricing", "/api/meta", "/api/launch-offer"]) {
       assert.equal((await fetch(api.url + endpoint)).status, 200, endpoint);
     }
+    const readiness = await fetch(api.url + "/api/ready");
+    assert.equal(readiness.status, 503);
+    assert.deepEqual(await readiness.json(), { ready: false });
     for (const endpoint of ["/api/billing", "/api/portfolio", "/api/control-mode", "/api/discover", "/api/github/status", "/api/github/connect", "/api/github/complete", "/api/contribute/runs", "/api/usage"]) {
       assert.equal((await fetch(api.url + endpoint)).status, 401, endpoint);
     }

@@ -4,7 +4,7 @@ import type { Request } from "express";
 export function isPublicApiRequest(method: string, path: string): boolean {
   if (method === "OPTIONS") return true;
   if (method === "GET") {
-    if (["/health", "/pricing", "/meta", "/launch-offer", "/github/callback", "/waitlist/stats"].includes(path)) return true;
+    if (["/health", "/ready", "/pricing", "/meta", "/launch-offer", "/github/callback", "/waitlist/stats"].includes(path)) return true;
     return /^\/public\/(portfolio|user)\/[^/]+$/.test(path);
   }
   return method === "POST" && path === "/waitlist";

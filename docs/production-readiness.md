@@ -32,10 +32,10 @@ This is engineering readiness work, not certification of a deployed SaaS product
 
 ## Verification and remaining gates
 
-The designated ContributorOps Staging project was reported INACTIVE by the Supabase project inventory on 2026-12-19. It was not resumed or modified. Migration history and advisor status could not be certified against a running staging service.
+The designated ContributorOps Staging project was restored on 2026-12-19 and confirmed ACTIVE_HEALTHY. See the dated [staging evidence and local validation](./security/production-readiness-evidence-20261219.md). Migration 005 is now applied; all 20 public tables have RLS enabled and neither client role retains TRUNCATE. Hosted browser OAuth and real HTTP two-account acceptance remain HOLD until a first-party HTTPS origin is configured.
 
 Local tests don't prove real OAuth, RLS through the deployed Supabase API, or
-live GitHub connectivity. Review the current commit's Actions results separately. Local validation: 62 API tests, 11 staging-harness self-tests, all three TypeScript checks/builds, site and growth checks, runtime npm audit (zero reported vulnerabilities). PostgreSQL 16 execution still requires CI. The public site build warns of a roughly 600 kB minified main JS bundle; bundle splitting and measured browser performance remain release work.
+live GitHub connectivity. Review the current commit's Actions results separately. Local validation: 62 API tests, 11 staging-harness self-tests, all three TypeScript checks/builds, site and growth checks, runtime npm audit (zero reported vulnerabilities). The previous P0 commit completed GitHub CI, PostgreSQL contract, CodeQL and Pages before Actions were disabled. Do not trigger further workflows. Local route splitting reduced the main minified JavaScript entry from about 600 kB to 315.65 kB; the public-route smoke sweep passed 75 checks. Browser accessibility audits, actual performance measurement and deployment acceptance remain separate gates.
 
 1. Confirm all CI, PostgreSQL 16 migration contracts (001–005), Pages, dependency
    and code-scanning checks for the release commit.
@@ -53,7 +53,7 @@ live GitHub connectivity. Review the current commit's Actions results separately
 6. Establish an operational owner, monitor errors and availability, define
    retention and alerting, verify backups and rehearse rollback before public
    hosted onboarding.
-7. Review external contributions, preserve genuine case-study provenance,
+7. Follow the [production operations runbook](./security/production-operations.md) and review external contributions, preserve genuine case-study provenance,
    and collect real adoption signals. No claims of customers or conversions
    without evidence.
 

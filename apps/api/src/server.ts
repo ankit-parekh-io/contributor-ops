@@ -115,6 +115,33 @@ verifyApiStartupPolicy({
   autoContributeEnabled: config.autoContributeEnabled,
   autoWorkspaceEnabled: config.autoWorkspaceEnabled,
 });
-app.listen(config.port, host, () => {
+const server = app.listen(config.port, host, () => {
   logger.info(`ContributorOps API listening on http://${host}:${config.port}`);
 });
+
+
+let shuttingDown = false;
+for (const signal of ["SIGTERM", "SIGINT"] as const) {
+  process.on(signal, () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    logger.info({ signal }, "Draining HTTP connections");
+    const deadline = setTimeout(() => {
+      logger.warn("Graceful shutdown deadline reached");
+      server.closeAllConnections();
+      process.exit(1);
+    }, 15_000);
+    deadline.unref();
+    server.close((error) => {
+      clearTimeout(deadline);
+      if (error) {
+        logger.error({ code: "HTTP_SHUTDOWN_FAILED" });
+        process.exitCode = 1;
+      } else {
+        logger.info("HTTP server drained");
+        process.exitCode = 0;
+      }
+    });
+    server.closeIdleConnections();
+  });
+}
