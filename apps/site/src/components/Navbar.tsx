@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, BookOpen, Command, GitBranch, Menu, Moon, Palette as PaletteIcon, Search, Sun, X } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { ArrowUpRight, BookOpen, Command, GitBranch, Check, Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { useTheme, type Palette, type ThemeChoice } from "../context/ThemeContext";
 import { BrandLogo } from "./BrandLogo";
 import { ROUTE_META } from "./RouteMeta";
 import { docs } from "../data/docs";
@@ -21,15 +21,29 @@ const SEARCH_ENTRIES = [
   ...docs.map(doc => ({ to: `/docs/${doc.slug}`, title: doc.title, description: doc.summary, keywords: doc.category })),
 ];
 
+const MODES = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "Auto", icon: Monitor },
+] as const;
+const PALETTES: { value: Palette; label: string; description: string }[] = [
+  { value: "aurora", label: "Aurora", description: "Lavender, indigo and iridescent hues" },
+  { value: "graphite", label: "Graphite", description: "Monochrome line-art" },
+  { value: "forest", label: "Forest", description: "Organic olive, lime and teal" },
+];
+
 export function Navbar() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const [query, setQuery] = useState("");
   const { theme, choice, setChoice, palette, setPalette } = useTheme();
   const dialog = useRef<HTMLDialogElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const themeSwitcher = useRef<HTMLDivElement>(null);
+  const themeButton = useRef<HTMLButtonElement>(null);
 
   function openSearch() {
     const el = dialog.current;
@@ -37,6 +51,7 @@ export function Navbar() {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setQuery("");
     setMenuOpen(false);
+    setThemeOpen(false);
     el.showModal();
     searchInput.current?.focus();
   }
@@ -48,6 +63,10 @@ export function Navbar() {
         if (dialog.current?.open) dialog.current.close();
         else openSearch();
       }
+      if (event.key === "Escape" && themeOpen) {
+        setThemeOpen(false);
+        themeButton.current?.focus();
+      }
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
         menuButton.current?.focus();
@@ -55,10 +74,20 @@ export function Navbar() {
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [menuOpen]);
+  }, [menuOpen, themeOpen]);
+
+  useEffect(() => {
+    if (!themeOpen) return;
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !themeSwitcher.current?.contains(event.target)) setThemeOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [themeOpen]);
 
   useEffect(() => {
     setMenuOpen(false);
+    setThemeOpen(false);
     if (dialog.current?.open) dialog.current.close();
   }, [location.pathname]);
 
@@ -82,24 +111,40 @@ export function Navbar() {
           <button type="button" className="universe-search-button" onClick={openSearch} aria-label="Search site (Control or Command K)">
             <Search size={16} aria-hidden="true" /><span>Search</span><kbd><Command size={11} aria-hidden="true" />K</kbd>
           </button>
-          <label className="universe-palette" title="Color palette">
-            <PaletteIcon size={17} aria-hidden="true" /><span>{palette[0].toUpperCase() + palette.slice(1)}</span>
-            <select aria-label="Color palette" value={palette} onChange={event => {
-              const value = event.target.value;
-              if (value === "aurora" || value === "graphite" || value === "forest") setPalette(value);
-            }}><option value="aurora">Aurora</option><option value="graphite">Graphite</option><option value="forest">Forest</option></select>
-          </label>
-          <label className="universe-theme" title="Theme preference">
-            {theme === "dark" ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
-            <select aria-label="Theme preference" value={choice} onChange={event => {
-              const value = event.target.value;
-              if (value === "light" || value === "dark" || value === "system") setChoice(value);
-            }}>
-              <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-            </select>
-          </label>
+          <div className="universe-theme-switcher" ref={themeSwitcher} onBlur={event => {
+            if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) setThemeOpen(false);
+          }}>
+            <button type="button" ref={themeButton} className="universe-theme universe-theme-trigger"
+              aria-label="Appearance settings" aria-expanded={themeOpen} aria-controls="appearance-panel"
+              title="Appearance settings" onClick={() => { setMenuOpen(false); setThemeOpen(value => !value); }}>
+              {theme === "dark" ? <Moon size={20} aria-hidden="true" /> : <Sun size={20} aria-hidden="true" />}
+              <span className={`universe-theme-dot swatch-${palette}`} aria-hidden="true" />
+            </button>
+            {themeOpen && <div id="appearance-panel" className="universe-theme-panel" role="region" aria-label="Appearance settings">
+              <fieldset className="universe-appearance-group">
+                <legend>Mode</legend>
+                <div className="universe-mode-options">
+                  {MODES.map(({ value, label, icon: Icon }) => <label key={value} className={`universe-mode-option${choice === value ? " is-selected" : ""}`}>
+                    <input type="radio" name="appearance-mode" value={value} checked={choice === value} onChange={() => setChoice(value as ThemeChoice)} />
+                    <Icon size={17} aria-hidden="true" /><span>{label}</span>
+                  </label>)}
+                </div>
+              </fieldset>
+              <fieldset className="universe-appearance-group universe-palette-group">
+                <legend>Palette</legend>
+                <div className="universe-palette-options">
+                  {PALETTES.map(({ value, label, description }) => <label key={value} className={`universe-palette-option${palette === value ? " is-selected" : ""}`}>
+                    <input type="radio" name="appearance-palette" value={value} checked={palette === value} onChange={() => setPalette(value)} />
+                    <span className={`universe-palette-swatch swatch-${value}`} aria-hidden="true" />
+                    <span className="universe-palette-copy"><strong>{label}</strong><small>{description}</small></span>
+                    {palette === value && <Check size={19} className="universe-palette-check" aria-hidden="true" />}
+                  </label>)}
+                </div>
+              </fieldset>
+            </div>}
+          </div>
           <a className="universe-github" aria-label="ContributorOps on GitHub" href={REPO} target="_blank" rel="noopener noreferrer"><GitBranch size={17} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={15} aria-hidden="true" /></a>
-          <button type="button" className="universe-menu" ref={menuButton} aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>
+          <button type="button" className="universe-menu" ref={menuButton} aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => { setThemeOpen(false); setMenuOpen(value => !value); }}>
             {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>

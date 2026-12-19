@@ -237,3 +237,51 @@ html[data-theme][data-palette] .site-main :is(.status-later,.score-low) { color:
   .dev-hero-visual { padding:0; }
   .dev-terminal-code { gap:4px; padding:9px 12px; }
 }
+
+/* Combined appearance control: a single compact trigger and themed disclosure. */
+.universe-theme-switcher { position:relative; flex:none; }
+html[data-theme][data-palette] .universe-theme-trigger {
+  position:relative; width:40px; height:40px; min-height:40px; padding:0;
+  color:var(--muted); background:var(--ou-soft); border:1px solid var(--line);
+  overflow:visible; transition:color .18s,background .18s,border-color .18s;
+}
+html[data-theme][data-palette] .universe-theme-trigger:hover,
+html[data-theme][data-palette] .universe-theme-trigger[aria-expanded="true"] {
+  color:var(--text); border-color:var(--line-strong); background:var(--panel-strong);
+}
+.swatch-aurora { background:conic-gradient(from 215deg,#a9d5ff,#7376fb,#a77cf4,#e99ddc,#a9d5ff); }
+.swatch-graphite { background:conic-gradient(from 215deg,#e4e4e8,#8d8d95,#222225,#9999a3,#e4e4e8); }
+.swatch-forest { background:conic-gradient(from 215deg,#d6ec92,#7de2d3,#325b39,#91b86b,#d6ec92); }
+.universe-theme-dot { position:absolute; right:5px; bottom:4px; width:10px; height:10px; border-radius:50%; border:1.5px solid var(--ou-surface); box-shadow:0 0 5px var(--ou-glow); }
+.universe-theme-panel {
+  position:absolute; z-index:120; top:calc(100% + 12px); right:0; width:304px;
+  max-width:calc(100vw - 32px); max-height:calc(100dvh - 104px); overflow-y:auto;
+  padding:13px; border:1px solid var(--line-strong); border-radius:17px;
+  background:var(--ou-surface); color:var(--text); box-shadow:0 20px 48px color-mix(in srgb,var(--bg) 70%,transparent);
+  animation:appearance-enter .18s ease-out both; transform-origin:top right;
+}
+@keyframes appearance-enter { from { opacity:0; transform:translateY(-5px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+.universe-appearance-group { min-width:0; border:0; padding:0; margin:0; }
+.universe-appearance-group legend { padding:0 4px; margin:0 0 10px; color:var(--muted); font:600 10px/1.4 ui-monospace,SFMono-Regular,monospace; text-transform:uppercase; letter-spacing:.19em; }
+.universe-mode-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; border:1px solid var(--line); background:var(--ou-soft); border-radius:13px; padding:4px; }
+.universe-mode-option { position:relative; display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; min-width:0; padding:6px 4px; border-radius:9px; color:var(--muted); cursor:pointer; font-size:13px; font-weight:600; transition:background .18s,color .18s; }
+.universe-mode-option:hover { background:var(--ou-soft); color:var(--text); }
+.universe-mode-option.is-selected { color:var(--ou-pill-ink); background:var(--ou-pill); }
+.universe-appearance-group input[type="radio"] { position:absolute; width:1px; height:1px; opacity:0; clip-path:inset(50%); margin:0; }
+.universe-mode-option:has(input:focus-visible),.universe-palette-option:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.universe-palette-group { margin-top:18px; }
+.universe-palette-options { display:grid; gap:5px; }
+.universe-palette-option { position:relative; display:flex; align-items:center; gap:12px; min-height:56px; padding:9px 10px; border:1px solid transparent; border-radius:10px; cursor:pointer; transition:background .18s,border-color .18s; }
+.universe-palette-option:hover { background:var(--ou-soft); }
+.universe-palette-option.is-selected { border-color:var(--line-strong); background:color-mix(in srgb,var(--accent) 9%,var(--ou-surface)); }
+.universe-palette-swatch { display:block; width:32px; height:32px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px #ffffff18; }
+.universe-palette-copy { display:grid; gap:3px; flex:1; min-width:0; }
+.universe-palette-copy strong { font-size:14px; font-weight:650; color:var(--text); }
+.universe-palette-copy small { font-size:11px; font-weight:500; line-height:1.35; color:var(--muted); }
+.universe-palette-check { flex:none; color:var(--accent); }
+@media(max-width:820px) {
+  .universe-theme-switcher { position:static; }
+  .universe-theme-panel { top:calc(100% + 8px); right:0; max-width:calc(100vw - 28px); }
+}
+@media(max-width:510px) { html[data-theme][data-palette] .universe-theme-trigger { width:35px; height:35px; min-height:35px; } }
+@media(prefers-reduced-motion:reduce) { .universe-theme-panel { animation:none; } }
