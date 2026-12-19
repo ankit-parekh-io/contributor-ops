@@ -4,7 +4,6 @@ import { getUserId } from "../auth/session.js";
 import { isSupabaseMode } from "../db/index.js";
 import { deleteGithubToken, getGithubToken, saveGithubToken } from "../db/users.js";
 import { createOAuthState, inspectOAuthState, consumeOAuthState, OAUTH_COOKIE, OAUTH_STATE_TTL_MS, readOAuthCookie } from "../db/oauth-state.js";
-import { logger } from "../logger.js";
 
 const router = Router();
 
@@ -172,7 +171,6 @@ router.post("/github/complete", async (req, res, next) => {
     await saveGithubToken(userId, tokenData.access_token, scopes, String(identity.id));
     res.json({ connected: true });
   } catch (error) {
-    logger.error({ err: error instanceof Error ? error.message : String(error) }, "GitHub OAuth completion failed");
     next(error);
   }
 });

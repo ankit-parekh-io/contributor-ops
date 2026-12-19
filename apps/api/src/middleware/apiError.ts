@@ -27,6 +27,16 @@ export function toPublicApiError(error: unknown): {
   if (error instanceof ApiError) {
     return { statusCode: error.statusCode, code: error.code, message: error.message };
   }
+  // Express body-parser errors can carry the entire submitted body. Map only
+  // known parser types to fixed messages, never the original error.
+  if (typeof error === "object" && error !== null && "type" in error) {
+    if (error.type === "entity.parse.failed") {
+      return { statusCode: 400, code: "INVALID_JSON", message: "Request body must contain valid JSON." };
+    }
+    if (error.type === "entity.too.large") {
+      return { statusCode: 413, code: "PAYLOAD_TOO_LARGE", message: "Request body exceeds the allowed size." };
+    }
+  }
   return {
     statusCode: 500,
     code: "INTERNAL_ERROR",

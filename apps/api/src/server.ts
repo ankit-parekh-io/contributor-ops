@@ -3,7 +3,7 @@ import path from "node:path";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import { pinoHttp } from "pino-http";
+import { createHttpLogger } from "./middleware/http-logging.js";
 
 import { config } from "./config.js";
 import { logger } from "./logger.js";
@@ -33,7 +33,7 @@ const app = express();
 // ── Security + observability ────────────────────────────────────────────────
 app.use(helmet());
 app.use(requestId);
-app.use(pinoHttp({ logger }));
+app.use(createHttpLogger(logger));
 
 // ── CORS + body parsing ──────────────────────────────────────────────────────
 app.use(cors({ origin: config.allowedOrigins, credentials: true }));

@@ -57,12 +57,12 @@ router.get("/meta", (_req, res) => {
   res.json({
     appName: "ContributorOps",
     version: "0.1.0",
-    repo: "https://github.com/AnkitParekh007/contributorOps",
+    repo: "https://github.com/ops-universe-hq/contributor-ops",
     mode: hosted ? "hosted" : config.githubToken ? "github" : "demo",
     releaseCommit,
     supabaseProjectRef: hosted ? configuredSupabaseProjectRef(config.supabaseUrl) : null,
     hostedWritesEnabled: false,
-    publicAppUrl: "https://ankitparekh007.github.io/contributorOps/",
+    publicAppUrl: "https://ops-universe-hq.github.io/contributor-ops/",
     enabledFeatures: [
       "issue-discovery",
       "daily-plan",

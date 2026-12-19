@@ -15,3 +15,14 @@ BEGIN
     END IF;
   END LOOP;
 END $$;
+
+BEGIN;
+CREATE TABLE public._contract_future_table (id integer);
+DO $$
+BEGIN
+  IF has_table_privilege('anon', 'public._contract_future_table', 'TRUNCATE')
+     OR has_table_privilege('authenticated', 'public._contract_future_table', 'TRUNCATE') THEN
+    RAISE EXCEPTION 'Client role retains default TRUNCATE privileges';
+  END IF;
+END $$;
+ROLLBACK;

@@ -333,11 +333,11 @@ export interface DiscoverResponse {
 
 export interface HealthResponse {
   ok: boolean;
-  mode: "demo" | "github";
+  mode: "demo" | "github" | "hosted";
   createDailyIssue: boolean;
   autoContributeEnabled: boolean;
-  controlMode: ControlModeState;
-  billing: BillingState;
-  usage: UsageSnapshot;
-  entitlements: FeatureFlags;
+  controlMode?: ControlModeState;
+  billing?: BillingState;
+  usage?: UsageSnapshot;
+  entitlements?: FeatureFlags;
 }

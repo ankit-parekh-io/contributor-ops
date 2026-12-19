@@ -394,7 +394,7 @@ function buildGithubReadmeSnippet(entries: PortfolioEntry[]): string {
 
 export async function buildPublicPortfolioProfile(): Promise<PublicPortfolioProfile> {
   const [billing, entries] = await Promise.all([getBillingState(), readPortfolio()]);
-  const recruiterShareUrl = `${config.publicAppUrl.replace(/\/$/, "")}/u/${config.owner}`;
+  const recruiterShareUrl = `${config.publicAppUrl.replace(/\/$/, "")}/u/${encodeURIComponent(billing.publicPortfolioSlug)}`;
 
   return {
     slug: billing.publicPortfolioSlug,

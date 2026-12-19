@@ -12,6 +12,10 @@ This roadmap distinguishes what is public and implemented from work that is stil
 - Public launch and growth instrumentation, including Phase 9 campaign attribution
 - CI, CodeQL and supply-chain/security checks with documented configuration limits
 
+## Production release gates
+
+See [production release readiness](./production-readiness.md) for the current release decision and actionable acceptance gates. Hosted read-only foundations exist in source, but real multi-user hosting, OAuth, billing and GitHub writes are not production-certified. Scheduled radar and planning remain disabled.
+
 ## Immediate reliability and contributor priorities
 
 1. Recover hourly discovery from expired/invalid custom tokens without granting write permissions to the fallback; rotate the custom token before enabling authorized workspace writes.
@@ -28,9 +32,9 @@ This roadmap distinguishes what is public and implemented from work that is stil
 - Publish evidence-backed end-to-end case studies, distinguishing merged PRs from pending submissions.
 - Iterate against actual feedback from developers and maintainers.
 
-## Longer-term exploration (not shipped)
+## Longer-term exploration (not production-certified)
 
-- Per-user GitHub OAuth, production multi-user database and hosted accounts
+- Certify the implemented per-user GitHub OAuth and multi-user database foundations on the designated staging deployment
 - Team/cohort management and shared contribution workspaces
 - Billing/payments and institutional offerings
 - Additional maintainer-facing review analytics

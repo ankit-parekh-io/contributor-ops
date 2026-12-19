@@ -1,0 +1,65 @@
+# Production release readiness
+
+Audit baseline: `19781f86532ba0b294045321eb7c0e09bccfcb06` (Ops Universe HQ, 2026-12-19).
+Scope: public Vite site, React workspace, Express API, Supabase migrations,
+workflow definitions, installation/build scripts, security contracts, and roadmap.
+This is engineering readiness work, not certification of a deployed SaaS product.
+
+## Release decision
+
+| Surface | Decision |
+| --- | --- |
+| Public Pages site / fictional preview | Existing public preview; static build and content gates exercised locally |
+| Local demo / developer app | Local regression and build gates exercised; operator browser acceptance still required |
+| Hosted read-only workspace | HOLD — live deployment and two-account acceptance required |
+| Hosted GitHub writes | HOLD — per-user execution authorization and security review required |
+| Paid plans and teams | HOLD — no verified payment provisioning, team isolation or commercial acceptance |
+| Hourly radar and daily scheduling | Remain manual-only; no schedule reactivation authorized |
+
+## Remediation in this revision
+
+- Canonical repository and Pages metadata, environment defaults and setup docs.
+- Allowlisted HTTP logging excludes auth headers, cookies, OAuth query parameters,
+  response headers and error details. Request IDs are server generated.
+- Stable 400/413 input errors and 409 missing GitHub connection diagnostic.
+- Workspace initialization waits for authentication; private account state comes
+  from protected endpoints, not public health. Changes of account remount
+  the account workspace; public portfolio links derive from the user's actual slug.
+- Usage reads use the same owner-scoped source as plan generation and exports.
+- Disposable PostgreSQL CI includes migration 005 and tests existing and
+  future tables against seeded client TRUNCATE grants.
+- Staging harness self-tests belong to the normal CI gate.
+
+## Verification and remaining gates
+
+The designated ContributorOps Staging project was reported INACTIVE by the Supabase project inventory on 2026-12-19. It was not resumed or modified. Migration history and advisor status could not be certified against a running staging service.
+
+Local tests don't prove real OAuth, RLS through the deployed Supabase API, or
+live GitHub connectivity. Review the current commit's Actions results separately. Local validation: 62 API tests, 11 staging-harness self-tests, all three TypeScript checks/builds, site and growth checks, runtime npm audit (zero reported vulnerabilities). PostgreSQL 16 execution still requires CI. The public site build warns of a roughly 600 kB minified main JS bundle; bundle splitting and measured browser performance remain release work.
+
+1. Confirm all CI, PostgreSQL 16 migration contracts (001–005), Pages, dependency
+   and code-scanning checks for the release commit.
+2. Confirm dedicated staging project identity, schema migration history, advisor
+   results and restricted grants. No changes against unrelated projects.
+3. Configure a first-party HTTPS web/API origin, GitHub OAuth credentials,
+   Supabase secrets via the server environment, and release SHA.
+4. Execute the [staging acceptance operation](./security/staging-acceptance-operations.md)
+   using two distinct real users. Capture redacted OAuth, route, tenant isolation,
+   hosted-write denial and billing evidence; test account switching and the
+   workspace startup on desktop/mobile.
+5. Exercise live issue discovery, no-token and provider failures, first
+   contribution walkthrough, accessibility, public portfolio privacy and
+   share URLs in the real browser. Capture real screenshots.
+6. Establish an operational owner, monitor errors and availability, define
+   retention and alerting, verify backups and rehearse rollback before public
+   hosted onboarding.
+7. Review external contributions, preserve genuine case-study provenance,
+   and collect real adoption signals. No claims of customers or conversions
+   without evidence.
+
+Use [P0 security gates](./security/P0-hosted-api-release-gates.md) for the
+full security acceptance contract. Do not loosen authorization, re-enable
+scheduled jobs, activate hosted GitHub writes, or connect payments to make
+a checklist appear green. The legacy exact-patch workflow's old-repository
+guard is intentionally not migrated: standing authorization needs independent
+review before activation in this organization.

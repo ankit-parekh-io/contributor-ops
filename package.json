@@ -24,7 +24,7 @@
     "site:lighthouse": "npm run site:build && node scripts/prepare-lighthouse.mjs && npx --yes @lhci/cli@0.15.0 autorun --config=./lighthouserc.json",
     "site:check": "npm run site:quality",
     "typecheck": "cd apps/api && npx tsc --noEmit && cd ../web && npx tsc --noEmit && cd ../site && npx tsc --noEmit",
-    "ci": "npm ci && npm run test:api && npm run build:all && node scripts/site-quality.mjs && npm run growth:quality"
+    "ci": "npm ci && npm run test:api && node --test scripts/staging-acceptance.test.mjs && npm run build:all && node scripts/site-quality.mjs && npm run growth:quality"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

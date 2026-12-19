@@ -128,8 +128,8 @@ AUTO_PR_DAILY_LIMIT=3
 AUTO_COMMENT_DAILY_LIMIT=5
 CREATE_DAILY_ISSUE=false
 
-CONTRIBUTOROPS_OWNER=AnkitParekh007
-CONTRIBUTOROPS_REPO=contributorOps
+CONTRIBUTOROPS_OWNER=ops-universe-hq
+CONTRIBUTOROPS_REPO=contributor-ops
 ```
 
 Create:
@@ -198,8 +198,8 @@ Required:
 
 | Variable | Required | Example | What it does |
 |---|---|---:|---|
-| `CONTRIBUTOROPS_OWNER` | No | `AnkitParekh007` | Owner for internal planning issue creation |
-| `CONTRIBUTOROPS_REPO` | No | `contributorOps` | Repo name for internal planning issue creation |
+| `CONTRIBUTOROPS_OWNER` | No | `ops-universe-hq` | Owner for internal planning issue creation |
+| `CONTRIBUTOROPS_REPO` | No | `contributor-ops` | Repo name for internal planning issue creation |
 
 ### Supabase server variables
 
@@ -498,8 +498,8 @@ CORS_ORIGINS=http://localhost:5174,http://localhost:8787
 GITHUB_TOKEN=YOUR_GITHUB_TOKEN
 GITHUB_USERNAME=YOUR_GITHUB_USERNAME
 
-CONTRIBUTOROPS_OWNER=AnkitParekh007
-CONTRIBUTOROPS_REPO=contributorOps
+CONTRIBUTOROPS_OWNER=ops-universe-hq
+CONTRIBUTOROPS_REPO=contributor-ops
 
 AUTO_CONTRIBUTE_ENABLED=false
 AUTO_PR_DAILY_LIMIT=3
@@ -523,8 +523,8 @@ GH_CONTRIBUTOROPS_TOKEN=YOUR_GITHUB_TOKEN
 GITHUB_CLIENT_ID=YOUR_GITHUB_CLIENT_ID
 GITHUB_CLIENT_SECRET=YOUR_GITHUB_CLIENT_SECRET
 
-CONTRIBUTOROPS_OWNER=AnkitParekh007
-CONTRIBUTOROPS_REPO=contributorOps
+CONTRIBUTOROPS_OWNER=ops-universe-hq
+CONTRIBUTOROPS_REPO=contributor-ops
 
 AUTO_CONTRIBUTE_ENABLED=false
 AUTO_PR_DAILY_LIMIT=3

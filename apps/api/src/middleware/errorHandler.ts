@@ -15,7 +15,7 @@ export function errorHandler(
     method: req.method,
     path: req.path,
     statusCode: publicError.statusCode,
-    err: error instanceof Error ? { message: error.message, name: error.name } : error,
+    code: publicError.code,
   };
 
   if (publicError.statusCode >= 500) logger.error(logFields);

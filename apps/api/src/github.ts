@@ -1,4 +1,5 @@
 import { Octokit } from "@octokit/rest";
+import { ApiError } from "./middleware/apiError.js";
 import { config, defaultFilters } from "./config.js";
 import { requireRequestUserId } from "./auth/request-context.js";
 import { getGithubToken } from "./db/users.js";
@@ -155,7 +156,7 @@ export async function discoverIssues(filtersInput?: Partial<DiscoveryFilters>): 
 
   if (!octokit) {
     if (config.storageMode === "supabase") {
-      throw new Error("Connect your own GitHub account before live discovery.");
+      throw new ApiError(409, "GITHUB_CONNECTION_REQUIRED", "Connect your own GitHub account before live discovery.");
     }
     return {
       mode: "demo",

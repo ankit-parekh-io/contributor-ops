@@ -31,3 +31,10 @@ test("invalid custom error definitions cannot accidentally report successful or 
   assert.throws(() => new ApiError(500, "INVALID", "no"), /4xx/);
   assert.throws(() => new ApiError(403, "lowercase", "no"), /uppercase/);
 });
+
+test("invalid or oversized JSON uses fixed actionable errors without body data", () => {
+  assert.deepEqual(toPublicApiError({ type: "entity.parse.failed", body: "private" }), {
+    statusCode: 400, code: "INVALID_JSON", message: "Request body must contain valid JSON.",
+  });
+  assert.equal(toPublicApiError({ type: "entity.too.large", body: "private" }).statusCode, 413);
+});

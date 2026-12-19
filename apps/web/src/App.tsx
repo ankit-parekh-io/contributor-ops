@@ -171,11 +171,11 @@ function emptyBillingState(): BillingState {
     plan: "free",
     status: "trialing",
     provider: "mock",
-    customerName: "Ankit Parekh",
-    customerEmail: "ankit@example.com",
+    customerName: "",
+    customerEmail: "",
     renewalAt: null,
     seatCount: 1,
-    publicPortfolioSlug: "ankit-proof-of-work",
+    publicPortfolioSlug: "",
     publicPortfolioEnabled: false,
     premiumThemeEnabled: false,
     profileHeadline: "ContributorOps helps developers turn open-source contributions into job-ready proof of work.",
@@ -223,6 +223,7 @@ function emptyUsage(): UsageSnapshot {
 
 function AuthGate({ children }: { children: React.ReactNode }) {
   const { isSupabaseEnabled, session, isLoading } = useAuth();
+  const userId = session?.user.id;
   const [onboardingDone, setOnboardingDone] = useState(false);
   const [onboardingChecked, setOnboardingChecked] = useState(false);
 
@@ -232,17 +233,20 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       setOnboardingChecked(true);
       return;
     }
+    let active = true;
     apiClient
       .getOnboardingStatus()
       .then((status) => {
-        const needsOnboarding = !status.githubConnected && !status.safetyModeSet;
+        if (!active) return;
+        const needsOnboarding = !status.githubConnected || !status.safetyModeSet || window.location.hash.startsWith("#/onboarding");
         setOnboardingDone(!needsOnboarding);
       })
       .catch(() => {
-        setOnboardingDone(true);
+        if (active) setOnboardingDone(false);
       })
-      .finally(() => setOnboardingChecked(true));
-  }, [isSupabaseEnabled, session]);
+      .finally(() => { if (active) setOnboardingChecked(true); });
+    return () => { active = false; };
+  }, [isSupabaseEnabled, userId]);
 
   if (isLoading || !onboardingChecked) {
     return (
@@ -263,8 +267,9 @@ function AuthGate({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function App() {
-  const publicUsername = "AnkitParekh007";
+function Workspace() {
+  const { isSupabaseEnabled, signOut } = useAuth();
+  const [githubConnected, setGithubConnected] = useState(false);
   const usernameMatch =
     typeof window !== "undefined" ? window.location.pathname.match(/^\/u\/([^/]+)$/) : null;
   const usernameSlug = usernameMatch?.[1] || "";
@@ -317,7 +322,7 @@ function App() {
   const [recruiterShareUrl, setRecruiterShareUrl] = useState("");
   const [exportBundle, setExportBundle] = useState<ExportBundle | null>(null);
   const [developerSetupSection, setDeveloperSetupSection] = useState<DeveloperSetupSection>("guide");
-  const [profileAuditUsername, setProfileAuditUsername] = useState("AnkitParekh007");
+  const [profileAuditUsername, setProfileAuditUsername] = useState("");
   const [profileAudit, setProfileAudit] = useState<GithubProfileAudit | null>(null);
   const [teamRadar, setTeamRadar] = useState<TeamRadarItem[]>([]);
   const [publicProfile, setPublicProfile] = useState<PublicPortfolioProfile | null>(null);
@@ -351,27 +356,30 @@ function App() {
       apiClient.health(),
       apiClient.getDailyPlan(),
       apiClient.getPortfolio(),
-      apiClient.getContributionRuns().catch(() => []),
-      apiClient.getPricing()
+      apiClient.getContributionRuns(),
+      apiClient.getPricing(),
+      apiClient.getControlMode(),
+      apiClient.getBilling(),
+      apiClient.getUsage(),
+      apiClient.getGithubStatus()
     ])
-      .then(([health, plan, entries, runs, pricingResponse]) => {
-        setModeLabel(health.mode === "github" ? "live GitHub mode" : "demo mode");
+      .then(([health, plan, entries, runs, pricingResponse, controls, billingResponse, usageResponse, githubStatus]) => {
+        setGithubConnected(githubStatus.connected);
+        setModeLabel(health.mode === "hosted" ? "hosted read-only" : health.mode === "github" ? "live GitHub mode" : "demo mode");
         setMode(health.mode);
         setAutoContributeEnabled(health.autoContributeEnabled);
-        setControlMode(health.controlMode);
-        setApprovalReason(health.controlMode.approvalReason);
+        setControlMode(controls);
+        setApprovalReason(controls.approvalReason);
         setDailyPlan(plan.generatedAt ? plan : null);
         setPortfolio(entries);
         setSelectedPortfolioId(entries[0]?.id ?? null);
         setContributionRuns(runs);
         setSelectedRunId(runs[0]?.id ?? null);
-        setBilling(health.billing);
-        setEntitlements(health.entitlements);
-        setUsage(health.usage);
+        setBilling(billingResponse.billing);
+        setEntitlements(billingResponse.entitlements);
+        setUsage(usageResponse);
         setPricing(pricingResponse);
-        if (health.billing.publicPortfolioEnabled) {
-          setRecruiterShareUrl(`${window.location.origin}/u/${publicUsername}`);
-        }
+        setRecruiterShareUrl(portfolioShareUrl(billingResponse.billing));
       })
       .catch((requestError) => {
         setError(requestError instanceof Error ? requestError.message : "Failed to load app.");
@@ -406,9 +414,7 @@ function App() {
     setBilling(billingResponse.billing);
     setEntitlements(billingResponse.entitlements);
     setUsage(usageResponse);
-    if (billingResponse.billing.publicPortfolioEnabled) {
-      setRecruiterShareUrl(`${window.location.origin}/u/${publicUsername}`);
-    }
+    setRecruiterShareUrl(portfolioShareUrl(billingResponse.billing));
   };
 
   const generateDailyPlan = async () => {
@@ -416,8 +422,9 @@ function App() {
     setIsLoading(true);
     try {
       const result = await apiClient.discover(filters);
-      setModeLabel(result.mode === "github" ? "live GitHub mode" : "demo mode");
-      setMode(result.mode);
+      setModeLabel(isSupabaseEnabled ? "hosted read-only" : result.mode === "github" ? "live GitHub mode" : "demo mode");
+      if (!isSupabaseEnabled) setMode(result.mode);
+      setGithubConnected(result.mode === "github");
       setIssues(result.issues);
       setSelectedIssueId(result.issues[0]?.id ?? null);
       setDailyPlan(result.dailyPlan);
@@ -810,7 +817,7 @@ function App() {
   const topOpportunityCount = useMemo(() => dailyPlan?.topOpportunities.length ?? 0, [dailyPlan]);
 
   const onboardingState: OnboardingState = {
-    hasToken: mode !== "demo",
+    hasToken: githubConnected,
     hasGeneratedPlan: dailyPlan !== null,
     hasSavedPortfolioEntry: portfolio.length > 0,
     hasExportedBullet: false,
@@ -833,8 +840,6 @@ function App() {
   }
 
   return (
-    <AuthProvider>
-      <AuthGate>
     <div className="app-shell">
       <div className="app-grid">
         <aside className="sidebar">
@@ -842,6 +847,7 @@ function App() {
             <div className="sidebar-brand">
               <BrandLogo theme={theme} compact />
               <ThemeToggle theme={theme} onToggle={toggleTheme} />
+              {isSupabaseEnabled && <button type="button" onClick={() => void signOut()}>Sign out</button>}
             </div>
 
             <div className="sidebar-intro">
@@ -1186,9 +1192,24 @@ function App() {
         </main>
       </div>
     </div>
-      </AuthGate>
-    </AuthProvider>
   );
+}
+
+function portfolioShareUrl(billing: BillingState): string {
+  return billing.publicPortfolioEnabled && billing.publicPortfolioSlug
+    ? new URL(`/u/${encodeURIComponent(billing.publicPortfolioSlug)}`, window.location.origin).href
+    : "";
+}
+
+function AccountWorkspace() {
+  const { user } = useAuth();
+  // Remount account-scoped state and pending onboarding on identity changes.
+  return <AuthGate key={user?.id || "signed-out"}><Workspace /></AuthGate>;
+}
+
+function App() {
+  const publicPage = /^\/u\/[^/]+$/.test(window.location.pathname);
+  return <AuthProvider>{publicPage ? <Workspace /> : <AccountWorkspace />}</AuthProvider>;
 }
 
 export default App;
