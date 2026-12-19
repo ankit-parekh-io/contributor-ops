@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const SITE_URL = "https://ankitparekh007.github.io/contributorOps/";
+const SITE_URL = "https://ops-universe-hq.github.io/contributor-ops/";
 
 interface RouteMetaDefinition {
 	title: string;

@@ -1,6 +1,6 @@
 import { CheckCircle2, ExternalLink, Gauge, GitBranch, LockKeyhole, SearchCheck, ShieldCheck } from "lucide-react";
 
-const REPO_URL = "https://github.com/AnkitParekh007/contributorOps";
+const REPO_URL = "https://github.com/ops-universe-hq/contributor-ops";
 
 const ENFORCED_GATES = [
 	{

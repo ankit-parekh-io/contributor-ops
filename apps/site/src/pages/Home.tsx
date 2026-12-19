@@ -196,7 +196,7 @@ export function Home() {
 				</div>
 				<div className="section-cta">
 					<a href="https://github.com/floating-ui/floating-ui/pull/3494" target="_blank" rel="noreferrer" className="button-primary"><GitMerge size={17} aria-hidden="true" /> Inspect the merged PR</a>
-					<a href="https://github.com/AnkitParekh007/contributorOps/blob/main/docs/case-study-floating-ui-3494.md" target="_blank" rel="noreferrer" className="button-secondary"><BookOpen size={17} aria-hidden="true" /> Read the verified case study</a>
+					<a href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/case-study-floating-ui-3494.md" target="_blank" rel="noreferrer" className="button-secondary"><BookOpen size={17} aria-hidden="true" /> Read the verified case study</a>
 				</div>
 			</Section>
 
@@ -244,7 +244,7 @@ export function Home() {
 				description="The repository is public, documented, safety-conscious, and designed to be extended by developers who care about better contribution workflows."
 			>
 				<div className="cta-panel">
-					<a href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noreferrer" className="button-primary"><Star size={17} aria-hidden="true" /> Star & Explore on GitHub</a>
+					<a href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer" className="button-primary"><Star size={17} aria-hidden="true" /> Star & Explore on GitHub</a>
 					<Link to="/docs" className="button-secondary"><BookOpen size={17} aria-hidden="true" /> Read the Engineering Docs</Link>
 				</div>
 			</Section>

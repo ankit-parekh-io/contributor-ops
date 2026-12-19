@@ -68,7 +68,7 @@ export function AcceptableUse() {
 			<p>
 				If you are unsure whether a use case is permitted, open a{" "}
 				<a
-					href="https://github.com/AnkitParekh007/contributorOps/discussions"
+					href="https://github.com/ops-universe-hq/contributor-ops/discussions"
 					target="_blank"
 					rel="noreferrer"
 					style={{ color: "var(--accent)" }}

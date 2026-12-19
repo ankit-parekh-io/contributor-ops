@@ -9,19 +9,19 @@
 <p align="center"><strong>Find worthwhile GitHub issues. Prepare better PRs. Turn merged work into verifiable career proof.</strong></p>
 
 <p align="center">
-  <a href="https://ankitparekh007.github.io/contributorOps/#/demo"><strong>Try the browser demo</strong></a> ·
-  <a href="https://ankitparekh007.github.io/contributorOps/#/try">Run locally / Codespaces</a> ·
+  <a href="https://ops-universe-hq.github.io/contributor-ops/#/demo"><strong>Try the browser demo</strong></a> ·
+  <a href="https://ops-universe-hq.github.io/contributor-ops/#/try">Run locally / Codespaces</a> ·
   <a href="./docs/case-study-floating-ui-3494.md">Real merged PR case study</a> ·
   <a href="./CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AnkitParekh007/contributorOps/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AnkitParekh007/contributorOps/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/AnkitParekh007/contributorOps/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/AnkitParekh007/contributorOps?include_prereleases"></a>
+  <a href="https://github.com/ops-universe-hq/contributor-ops/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ops-universe-hq/contributor-ops/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ops-universe-hq/contributor-ops/releases"><img alt="GitHub releases" src="https://img.shields.io/github/v/release/ops-universe-hq/contributor-ops?include_prereleases"></a>
   <a href="./LICENSE"><img alt="BSD 3-Clause" src="https://img.shields.io/badge/license-BSD--3--Clause-2563eb"></a>
 </p>
 
-[![Actual ContributorOps browser demo, displaying the fictional example workflow without a GitHub token](./docs/assets/contributorops-demo.png)](https://ankitparekh007.github.io/contributorOps/#/demo)
+[![Actual ContributorOps browser demo, displaying the fictional example workflow without a GitHub token](./docs/assets/contributorops-demo.png)](https://ops-universe-hq.github.io/contributor-ops/#/demo)
 
 *Actual screenshot from the running site. Its guided issue scenarios are explicitly fictional; [inspect a real merged upstream contribution](./docs/case-study-floating-ui-3494.md) separately.*
 
@@ -43,13 +43,13 @@ Most developers can find open-source issues. The hard part is choosing a useful 
 
 | Start here | What you will see | GitHub token? |
 | --- | --- | --- |
-| [Interactive browser demo](https://ankitparekh007.github.io/contributorOps/#/demo) | Discover → Prepare → Validate → Authorize → Prove using clearly labeled example issues | **No** |
-| [GitHub Codespaces](https://codespaces.new/AnkitParekh007/contributorOps?quickstart=1) | The actual React + Express app in demo-safe mode | **No** for demo |
-| [Local quick start](https://ankitparekh007.github.io/contributorOps/#/try) | Clone, install and run the real product locally | **No** for demo |
+| [Interactive browser demo](https://ops-universe-hq.github.io/contributor-ops/#/demo) | Discover → Prepare → Validate → Authorize → Prove using clearly labeled example issues | **No** |
+| [GitHub Codespaces](https://codespaces.new/ops-universe-hq/contributor-ops?quickstart=1) | The actual React + Express app in demo-safe mode | **No** for demo |
+| [Local quick start](https://ops-universe-hq.github.io/contributor-ops/#/try) | Clone, install and run the real product locally | **No** for demo |
 
 ```bash
-git clone https://github.com/AnkitParekh007/contributorOps.git
-cd contributorOps
+git clone https://github.com/ops-universe-hq/contributor-ops.git
+cd contributor-ops
 npm ci
 npm run dev
 ```
@@ -70,14 +70,14 @@ ContributorOps is **not** a PR-spam engine. An LLM-generated plan never grants a
 
 ## Help improve it
 
-Start with [good first issues](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), read the [first-contribution walkthrough](./docs/first-contribution.md) and [CONTRIBUTING.md](./CONTRIBUTING.md), or [report workflow feedback](https://github.com/AnkitParekh007/contributorOps/issues/new/choose). We welcome documentation fixes, accessibility improvements, tests and careful trust-boundary reviews. If you are new to the project, the [Contribute page](https://ankitparekh007.github.io/contributorOps/#/contribute) explains where to start.
+Start with [good first issues](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), read the [first-contribution walkthrough](./docs/first-contribution.md) and [CONTRIBUTING.md](./CONTRIBUTING.md), or [report workflow feedback](https://github.com/ops-universe-hq/contributor-ops/issues/new/choose). We welcome documentation fixes, accessibility improvements, tests and careful trust-boundary reviews. If you are new to the project, the [Contribute page](https://ops-universe-hq.github.io/contributor-ops/#/contribute) explains where to start.
 
 ### Engineering reference
 
 - [Architecture](./docs/architecture.md) · [Security boundaries](./docs/security-model.md) · [Safety policy](./docs/safety-policy.md)
 - [API/Web/Site quality gates](./docs/quality-gates.md) · [Architecture decision records](./docs/adr/README.md)
-- [Live website](https://ankitparekh007.github.io/contributorOps/) · [Engineering showcase](https://ankitparekh007.github.io/contributorOps/#/showcase) · [Launch and growth plan](./docs/phase-9-growth-operating-system.md)
-- [Releases](https://github.com/AnkitParekh007/contributorOps/releases) · [Roadmap](./docs/roadmap.md)
+- [Live website](https://ops-universe-hq.github.io/contributor-ops/) · [Engineering showcase](https://ops-universe-hq.github.io/contributor-ops/#/showcase) · [Launch and growth plan](./docs/phase-9-growth-operating-system.md)
+- [Releases](https://github.com/ops-universe-hq/contributor-ops/releases) · [Roadmap](./docs/roadmap.md)
 
 ---
 
@@ -228,8 +228,8 @@ contributorOps/
 ### Install
 
 ```bash
-git clone https://github.com/AnkitParekh007/contributorOps.git
-cd contributorOps
+git clone https://github.com/ops-universe-hq/contributor-ops.git
+cd contributor-ops
 npm ci
 ```
 
@@ -294,8 +294,8 @@ ContributorOps is a **working open-source product and engineering architecture s
 
 The fastest contribution path:
 
-1. open the [public Contribute page](https://ankitparekh007.github.io/contributorOps/#/contribute)
-2. browse [`good first issue`](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [`help wanted`](https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+1. open the [public Contribute page](https://ops-universe-hq.github.io/contributor-ops/#/contribute)
+2. browse [`good first issue`](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [`help wanted`](https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 3. read [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 4. read the [Safety Policy](./docs/safety-policy.md) before changing GitHub automation
 5. run the relevant tests, type checks, builds, and quality gates
@@ -307,13 +307,13 @@ Tried the workflow but do not have a code change yet? Use the **Workflow feedbac
 
 ## Measure, launch, learn
 
-- [Launch Hub](https://ankitparekh007.github.io/contributorOps/#/launch) — shortest evaluation path by audience
-- [Adoption Dashboard](https://ankitparekh007.github.io/contributorOps/#/adoption) — live public GitHub signals
+- [Launch Hub](https://ops-universe-hq.github.io/contributor-ops/#/launch) — shortest evaluation path by audience
+- [Adoption Dashboard](https://ops-universe-hq.github.io/contributor-ops/#/adoption) — live public GitHub signals
 - [`docs/phase-8-launch-execution.md`](./docs/phase-8-launch-execution.md) — current launch packets and execution rules
 - [`docs/adoption-scorecard.md`](./docs/adoption-scorecard.md) — GitHub traffic + adoption measurement model
 - [`docs/distribution-playbook.md`](./docs/distribution-playbook.md) — audience, conversion, and anti-spam rules
 - [`docs/share-kit.md`](./docs/share-kit.md) — canonical copy and technical article angles
-- [Share Hub](https://ankitparekh007.github.io/contributorOps/#/share) — audience-specific share links
+- [Share Hub](https://ops-universe-hq.github.io/contributor-ops/#/share) — audience-specific share links
 
 The measurement system deliberately separates repository engagement from customer/user claims and keeps optional site analytics disabled unless explicitly configured.
 

@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, "..");
 const source = path.join(root, "apps", "site", "dist");
 const harnessRoot = path.join(root, ".lighthouse-pages");
-const target = path.join(harnessRoot, "contributorOps");
+const target = path.join(harnessRoot, "contributor-ops");
 
 if (!fs.existsSync(source)) {
 	throw new Error("apps/site/dist does not exist. Run the site build before preparing Lighthouse.");
@@ -17,4 +17,4 @@ fs.rmSync(harnessRoot, { recursive: true, force: true });
 fs.mkdirSync(target, { recursive: true });
 fs.cpSync(source, target, { recursive: true });
 
-console.log("Prepared Lighthouse harness at .lighthouse-pages/contributorOps");
+console.log("Prepared Lighthouse harness at .lighthouse-pages/contributor-ops");

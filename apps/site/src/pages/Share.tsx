@@ -4,7 +4,7 @@ import { BriefcaseBusiness, Check, Clipboard, Code2, ExternalLink, GitBranch as 
 import { trackEvent } from "../lib/analytics";
 import { campaignUrl } from "../lib/campaigns";
 
-const REPO_URL = "https://github.com/AnkitParekh007/contributorOps";
+const REPO_URL = "https://github.com/ops-universe-hq/contributor-ops";
 
 const SHARE_PATHS = [
 	{

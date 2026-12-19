@@ -80,7 +80,7 @@ export function Privacy() {
 			<h2>Contact</h2>
 			<p>
 				For privacy questions, open an issue on{" "}
-				<a href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
+				<a href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }}>
 					GitHub
 				</a>
 				.

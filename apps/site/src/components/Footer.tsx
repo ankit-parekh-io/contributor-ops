@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, GitMerge, GitBranch as Github, 
 import { Link } from "react-router-dom";
 import { BrandLogo } from "./BrandLogo";
 
-const GITHUB_REPO = "https://github.com/AnkitParekh007/contributorOps";
+const GITHUB_REPO = "https://github.com/ops-universe-hq/contributor-ops";
 const MERGED_PR = "https://github.com/floating-ui/floating-ui/pull/3494";
 
 const productLinks = [

@@ -34,20 +34,20 @@ export function Contribute() {
 						Pick a focused issue, understand the safety model, improve one meaningful part of the workflow, and leave the codebase clearer than you found it.
 					</p>
 					<div className="growth-actions">
-						<a className="button-primary" href="https://github.com/AnkitParekh007/contributorOps/contribute" target="_blank" rel="noreferrer">
+						<a className="button-primary" href="https://github.com/ops-universe-hq/contributor-ops/contribute" target="_blank" rel="noreferrer">
 							<HeartHandshake size={16} /> Find a good first issue
 						</a>
-						<a className="button-secondary" href="https://github.com/AnkitParekh007/contributorOps/blob/main/docs/first-contribution.md" target="_blank" rel="noreferrer">
+						<a className="button-secondary" href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/first-contribution.md" target="_blank" rel="noreferrer">
 							Start with the first-PR guide
 						</a>
-						<a className="button-secondary" href="https://github.com/AnkitParekh007/contributorOps/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
+						<a className="button-secondary" href="https://github.com/ops-universe-hq/contributor-ops/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">
 							Read CONTRIBUTING.md
 						</a>
 					</div>
 				</div>
 				<div className="growth-command-card">
 					<div className="growth-command-title"><Github size={17} /> Local setup</div>
-					<pre><code>{`git clone https://github.com/AnkitParekh007/contributorOps.git\ncd contributorOps\nnpm ci\nnpm run dev`}</code></pre>
+					<pre><code>{`git clone https://github.com/ops-universe-hq/contributor-ops.git\ncd contributor-ops\nnpm ci\nnpm run dev`}</code></pre>
 					<div className="growth-command-footer">Node.js 22+ · npm 10+ · Before PR: npm run typecheck && npm run build:all</div>
 				</div>
 			</section>
@@ -90,13 +90,13 @@ export function Contribute() {
 			</section>
 
 			<section className="site-section growth-contributor-links">
-				<a href="https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noreferrer">
+				<a href="https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noreferrer">
 					<HeartHandshake size={18} /> Good first issues <ExternalLink size={14} />
 				</a>
-				<a href="https://github.com/AnkitParekh007/contributorOps/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22" target="_blank" rel="noreferrer">
+				<a href="https://github.com/ops-universe-hq/contributor-ops/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22" target="_blank" rel="noreferrer">
 					<GitFork size={18} /> Help wanted <ExternalLink size={14} />
 				</a>
-				<a href="https://github.com/AnkitParekh007/contributorOps/blob/main/docs/safety-policy.md" target="_blank" rel="noreferrer">
+				<a href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/safety-policy.md" target="_blank" rel="noreferrer">
 					<FileText size={18} /> Safety policy <ExternalLink size={14} />
 				</a>
 			</section>

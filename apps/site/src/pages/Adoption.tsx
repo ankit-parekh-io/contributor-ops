@@ -20,7 +20,7 @@ import { AsyncState } from "../components/AsyncState";
 import { analyticsConfigured, trackEvent } from "../lib/analytics";
 import { CAMPAIGN_CHANNELS, CAMPAIGN_ID, channelUrl } from "../lib/campaigns";
 
-const REPO = "AnkitParekh007/contributorOps";
+const REPO = "ops-universe-hq/contributor-ops";
 const REPO_URL = `https://github.com/${REPO}`;
 const API_URL = `https://api.github.com/repos/${REPO}`;
 

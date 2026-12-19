@@ -1,5 +1,5 @@
 export const CAMPAIGN_ID = "phase9-growth";
-export const SITE_URL = "https://ankitparekh007.github.io/contributorOps/";
+export const SITE_URL = "https://ops-universe-hq.github.io/contributor-ops/";
 
 export interface CampaignChannel {
 	id: string;

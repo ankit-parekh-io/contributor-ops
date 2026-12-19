@@ -21,10 +21,10 @@ apps/site/dist
 
 ## Vite base path
 
-Because the repository name is `contributorOps`, the site uses:
+Because the repository name is `contributor-ops`, the site uses:
 
 ```ts
-base: "/contributorOps/"
+base: "/contributor-ops/"
 ```
 
 ## Avoiding 404 refresh issues
@@ -35,7 +35,7 @@ The site uses `HashRouter`, which avoids GitHub Pages refresh errors on nested r
 
 If the site loads blank:
 
-- confirm `base` is `/contributorOps/`
+- confirm `base` is `/contributor-ops/`
 - confirm the Pages source is GitHub Actions
 - confirm the workflow artifact path is `apps/site/dist`
 - hard refresh the browser after deployment

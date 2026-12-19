@@ -41,7 +41,7 @@ export function Showcase() {
 						This page demonstrates the shape of that evidence without pretending example data is a production customer result.
 					</p>
 					<div className="growth-actions">
-						<a className="button-primary" href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noreferrer">
+						<a className="button-primary" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer">
 							<Code2 size={16} /> Explore the source
 						</a>
 						<Link className="button-secondary" to="/recruiter">Open recruiter brief</Link>
@@ -92,7 +92,7 @@ export function Showcase() {
 						The value is not only the feature set. The repository exposes architectural decisions around API integration,
 						trust boundaries, automation safety, developer experience, and product packaging.
 					</p>
-					<a className="text-link" href="https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">
+					<a className="text-link" href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">
 						Read the architecture <ArrowRight size={14} />
 					</a>
 				</div>

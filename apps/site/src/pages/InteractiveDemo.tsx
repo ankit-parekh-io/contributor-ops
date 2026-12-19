@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
 
-const REPO_URL = "https://github.com/AnkitParekh007/contributorOps";
-const CODESPACES_URL = "https://codespaces.new/AnkitParekh007/contributorOps?quickstart=1";
+const REPO_URL = "https://github.com/ops-universe-hq/contributor-ops";
+const CODESPACES_URL = "https://codespaces.new/ops-universe-hq/contributor-ops?quickstart=1";
 
 type RoleKey = "frontend-ai" | "platform" | "backend";
 type DemoStepKey = "discover" | "prepare" | "validate" | "authorize" | "prove";

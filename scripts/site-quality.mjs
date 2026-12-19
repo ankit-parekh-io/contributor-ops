@@ -107,7 +107,7 @@ for (const { file, tag } of buttonTags) {
 
 assert(Boolean(distHtml), "Site build output exists at apps/site/dist/index.html");
 if (distHtml) {
-	assert(/\/contributorOps\/assets\//.test(distHtml), "Built site assets use the GitHub Pages /contributorOps/ base path");
+	assert(/\/contributorOps\/assets\//.test(distHtml), "Built site assets use the GitHub Pages /contributor-ops/ base path");
 	assert(!/src=["']\/assets\//.test(distHtml), "Built site does not emit root-relative /assets paths");
 }
 

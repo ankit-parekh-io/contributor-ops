@@ -3,14 +3,14 @@
     "collect": {
       "staticDistDir": "./.lighthouse-pages",
       "url": [
-        "http://localhost/contributorOps/",
-        "http://localhost/contributorOps/#/demo",
-        "http://localhost/contributorOps/#/launch",
-        "http://localhost/contributorOps/#/adoption",
-        "http://localhost/contributorOps/#/showcase",
-        "http://localhost/contributorOps/#/contribute",
-        "http://localhost/contributorOps/#/try",
-        "http://localhost/contributorOps/#/quality"
+        "http://localhost/contributor-ops/",
+        "http://localhost/contributor-ops/#/demo",
+        "http://localhost/contributor-ops/#/launch",
+        "http://localhost/contributor-ops/#/adoption",
+        "http://localhost/contributor-ops/#/showcase",
+        "http://localhost/contributor-ops/#/contribute",
+        "http://localhost/contributor-ops/#/try",
+        "http://localhost/contributor-ops/#/quality"
       ],
       "numberOfRuns": 1,
       "settings": {

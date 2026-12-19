@@ -23,7 +23,7 @@ export const docs: DocEntry[] = [
 		summary: "Vision, target users, core workflows, and why proof-of-work matters for job seekers.",
 		category: "Product",
 		content: productOverviewMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/product-overview.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/product-overview.md",
 	},
 	{
 		slug: "architecture",
@@ -31,7 +31,7 @@ export const docs: DocEntry[] = [
 		summary: "System surfaces, trust boundaries, CI, persistence strategy, and the ADRs behind key decisions.",
 		category: "Architecture",
 		content: architectureMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md",
 	},
 	{
 		slug: "local-development",
@@ -39,7 +39,7 @@ export const docs: DocEntry[] = [
 		summary: "Run ContributorOps in demo mode locally or in Codespaces, then configure live integrations only when needed.",
 		category: "Developer Setup",
 		content: localDevMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/local-development.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/local-development.md",
 	},
 	{
 		slug: "environment-setup",
@@ -47,7 +47,7 @@ export const docs: DocEntry[] = [
 		summary: "Detailed .env setup for the API, web app, site workspace, GitHub OAuth, Supabase, and Actions secrets.",
 		category: "Developer Setup",
 		content: envSetupMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/environment-setup.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/environment-setup.md",
 	},
 	{
 		slug: "github-pages-deployment",
@@ -55,7 +55,7 @@ export const docs: DocEntry[] = [
 		summary: "Deploy the site from apps/site/dist with GitHub Actions and Vite base path safety.",
 		category: "Developer Setup",
 		content: ghDeployMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/github-pages-deployment.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/github-pages-deployment.md",
 	},
 	{
 		slug: "safety-policy",
@@ -63,7 +63,7 @@ export const docs: DocEntry[] = [
 		summary: "Human approval model, anti-spam rules, and external repo write restrictions.",
 		category: "Trust & Safety",
 		content: safetyMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/safety-policy.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/safety-policy.md",
 	},
 	{
 		slug: "monetization-plan",
@@ -71,7 +71,7 @@ export const docs: DocEntry[] = [
 		summary: "Free, Pro, Career, and Team packaging — without real payments yet.",
 		category: "Business",
 		content: monetizationMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/monetization-plan.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/monetization-plan.md",
 	},
 	{
 		slug: "roadmap",
@@ -79,7 +79,7 @@ export const docs: DocEntry[] = [
 		summary: "MVP, SaaS roadmap, career tooling, team surfaces, and maintainer analytics.",
 		category: "Product",
 		content: roadmapMd,
-		githubUrl: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/roadmap.md",
+		githubUrl: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/roadmap.md",
 	},
 ];
 

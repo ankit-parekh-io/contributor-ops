@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { Check, Clipboard, Cloud, Code2, GitBranch as Github, Play, ShieldCheck, SquareTerminal } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
 
-const REPO_URL = "https://github.com/AnkitParekh007/contributorOps";
-const CODESPACES_URL = "https://codespaces.new/AnkitParekh007/contributorOps?quickstart=1";
-const CLONE_COMMAND = "git clone https://github.com/AnkitParekh007/contributorOps.git && cd contributorOps && npm ci && npm run dev";
+const REPO_URL = "https://github.com/ops-universe-hq/contributor-ops";
+const CODESPACES_URL = "https://codespaces.new/ops-universe-hq/contributor-ops?quickstart=1";
+const CLONE_COMMAND = "git clone https://github.com/ops-universe-hq/contributor-ops.git && cd contributor-ops && npm ci && npm run dev";
 
 const NO_SECRET_CAPABILITIES = [
 	"Run the React product UI and Express API locally",

@@ -37,7 +37,7 @@ export function Navbar() {
 				</nav>
 
 				<div className="nav-end">
-					<a className="nav-github-btn" href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noreferrer" aria-label="Star ContributorOps on GitHub" title="Star ContributorOps on GitHub">
+					<a className="nav-github-btn" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer" aria-label="Star ContributorOps on GitHub" title="Star ContributorOps on GitHub">
 						<GitHubIcon /><span>Star</span>
 					</a>
 					<Link to="/contribute" className="nav-waitlist-btn"><GitFork size={16} aria-hidden="true" /> Contribute</Link>

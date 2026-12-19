@@ -26,27 +26,27 @@ const EVIDENCE = [
 	{
 		label: "System architecture",
 		detail: "Surfaces, data flow, trust boundaries, CI, deployment, and production evolution.",
-		href: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md",
+		href: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md",
 	},
 	{
 		label: "ADR-0001: Human-approved writes",
 		detail: "Why unattended third-party GitHub writes are rejected by design.",
-		href: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/adr/0001-human-approved-external-writes.md",
+		href: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/adr/0001-human-approved-external-writes.md",
 	},
 	{
 		label: "Safety policy",
 		detail: "Research, Draft, and Approved Auto-Contribute operating boundaries.",
-		href: "https://github.com/AnkitParekh007/contributorOps/blob/main/docs/safety-policy.md",
+		href: "https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/safety-policy.md",
 	},
 	{
 		label: "Continuous integration",
 		detail: "API/Web/Site builds, TypeScript checks, and common secret-pattern scanning.",
-		href: "https://github.com/AnkitParekh007/contributorOps/blob/main/.github/workflows/ci.yml",
+		href: "https://github.com/ops-universe-hq/contributor-ops/blob/main/.github/workflows/ci.yml",
 	},
 ];
 
 export function RecruiterBrief() {
-	const pageUrl = "https://ankitparekh007.github.io/contributorOps/#/recruiter";
+	const pageUrl = "https://ops-universe-hq.github.io/contributor-ops/#/recruiter";
 	const encodedUrl = encodeURIComponent(pageUrl);
 	const encodedText = encodeURIComponent(
 		"ContributorOps — a public engineering case study in human-approved OSS contribution intelligence, TypeScript, React, Node/Express, GitHub integration, and developer experience.",
@@ -63,10 +63,10 @@ export function RecruiterBrief() {
 						real contribution work should be understandable from its problem framing, constraints, tests, trust boundaries, and impact.
 					</p>
 					<div className="authority-actions">
-						<a className="button-primary" href="https://github.com/AnkitParekh007/contributorOps" target="_blank" rel="noreferrer">
+						<a className="button-primary" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer">
 							<Code2 size={16} /> Review source
 						</a>
-						<a className="button-secondary" href="https://github.com/AnkitParekh007/contributorOps/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">
+						<a className="button-secondary" href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">
 							<GitBranch size={16} /> Read architecture
 						</a>
 					</div>

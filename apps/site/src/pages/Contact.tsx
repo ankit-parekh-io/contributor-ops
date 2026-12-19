@@ -16,7 +16,7 @@ export function Contact() {
 							triaged weekly.
 						</p>
 						<a
-							href="https://github.com/AnkitParekh007/contributorOps/issues"
+							href="https://github.com/ops-universe-hq/contributor-ops/issues"
 							target="_blank"
 							rel="noreferrer"
 							className="button-primary"
@@ -33,7 +33,7 @@ export function Contact() {
 							is the right place.
 						</p>
 						<a
-							href="https://github.com/AnkitParekh007/contributorOps/discussions"
+							href="https://github.com/ops-universe-hq/contributor-ops/discussions"
 							target="_blank"
 							rel="noreferrer"
 							className="button-secondary"

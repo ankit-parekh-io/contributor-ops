@@ -91,7 +91,7 @@ export function GitHubDataUsage() {
 			<p>
 				For questions about GitHub data usage, open an issue on{" "}
 				<a
-					href="https://github.com/AnkitParekh007/contributorOps"
+					href="https://github.com/ops-universe-hq/contributor-ops"
 					target="_blank"
 					rel="noreferrer"
 					style={{ color: "var(--accent)" }}
