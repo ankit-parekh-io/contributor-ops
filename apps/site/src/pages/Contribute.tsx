@@ -19,7 +19,7 @@ const TRACKS = [
 	{
 		icon: <FileText size={19} />,
 		title: "Docs & examples",
-		body: "Make setup, architecture, safety decisions, contribution examples, and recruiter-facing evidence easier to understand.",
+		body: "Make setup, architecture, safety decisions, contribution examples, and reproducible verification steps easier to understand.",
 	},
 ];
 
@@ -29,7 +29,7 @@ export function Contribute() {
 			<section className="growth-hero growth-hero-contribute">
 				<div>
 					<span className="section-eyebrow">Open source</span>
-					<h1>Make your first ContributorOps contribution count.</h1>
+					<h1>Build, test, and contribute to ContributorOps.</h1>
 					<p>
 						Pick a focused issue, understand the safety model, improve one meaningful part of the workflow, and leave the codebase clearer than you found it.
 					</p>
@@ -55,7 +55,7 @@ export function Contribute() {
 			<section className="site-section">
 				<div className="section-heading">
 					<span className="section-eyebrow">Contribution tracks</span>
-					<h2>Choose work that matches how you want to grow.</h2>
+					<h2>Find a contribution that matches your skills.</h2>
 					<p>Non-code contributions are welcome too. The best first PR is small enough to review and useful enough to matter.</p>
 				</div>
 				<div className="growth-evidence-grid">

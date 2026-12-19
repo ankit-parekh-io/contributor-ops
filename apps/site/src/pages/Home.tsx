@@ -1,253 +1,51 @@
 import { Link } from "react-router-dom";
-import { FeatureCard } from "../components/FeatureCard";
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Code2, FileCode2, GitBranch, GitMerge, Search, ShieldCheck, Terminal } from "lucide-react";
 import { Hero } from "../components/Hero";
-import { AudienceProof } from "../components/AudienceProof";
 import { Section } from "../components/Section";
-import { features } from "../data/features";
-import { Search, FileCode2, BarChart3, Briefcase, ArrowRight, ArrowUpRight, GitMerge, CheckCircle2, ShieldCheck, Play, BookOpen, GitFork, Star, Sparkles } from "lucide-react";
 
-const WORKFLOW = [
-	{
-		num: "01",
-		icon: <Search size={20} />,
-		title: "Discover",
-		desc: "AI-scored issue radar surfaces the highest-signal opportunities matched to your target role and stack.",
-		color: "feature-icon-discover",
-	},
-	{
-		num: "02",
-		icon: <FileCode2 size={20} />,
-		title: "Prepare",
-		desc: "Generate a contribution plan with scoped files, maintainer questions, PR body, and a test strategy.",
-		color: "feature-icon-prepare",
-	},
-	{
-		num: "03",
-		icon: <BarChart3 size={20} />,
-		title: "Validate & authorize",
-		desc: "Check scope, tests and repository policy. Obtain explicit authorization before external actions.",
-		color: "feature-icon-validate",
-	},
-	{
-		num: "04",
-		icon: <Briefcase size={20} />,
-		title: "Prove",
-		desc: "Package the finished work into resume bullets, LinkedIn posts, STAR stories, and a portfolio page.",
-		color: "feature-icon-prove",
-	},
+const MODULES = [
+  { icon: Search, title: "Discover", detail: "Score issues using role relevance and repository signals. Start with a clear problem, not a contribution quota.", to: "/features" },
+  { icon: FileCode2, title: "Prepare", detail: "Draft a scoped plan, identify files and tests, and prepare maintainer-ready questions and PR language.", to: "/demo" },
+  { icon: CheckCircle2, title: "Validate", detail: "Check scope, repository policy, duplicate risk, and test evidence before creating an external change.", to: "/quality" },
+  { icon: ShieldCheck, title: "Authorize", detail: "Review the exact requested action. Model output alone can never authorize a GitHub write.", to: "/safety" },
+  { icon: GitMerge, title: "Prove", detail: "Link the upstream outcome and document the engineering decisions, tests, and contribution evidence.", to: "/showcase" },
 ];
+const TOOLCHAIN = ["React", "TypeScript", "Vite", "Express", "Node.js 22+", "GitHub Actions", "Octokit", "Open source"];
 
 export function Home() {
-	return (
-		<div className="page page-home">
-			<Hero />
-
-			<Section
-				id="problem"
-				eyebrow="From contribution to career proof"
-				title="A contribution is more than a green square."
-				description="ContributorOps helps developers turn real open-source contributions into job-ready proof of work. Go from a meaningful issue to a reviewable change — then keep the evidence you can actually show."
-			>
-				<div className="proof-journey">
-					<div className="proof-journey-story">
-						<div className="proof-journey-intro">
-							<span className="proof-journey-overline">A clearer path to meaningful work</span>
-							<p>Not another contribution counter. A repeatable way to answer <strong>what did I solve, how did I do it, and where can someone verify it?</strong></p>
-						</div>
-						<ol className="proof-journey-list">
-							<li className="proof-journey-step">
-								<span className="proof-journey-step-icon" aria-hidden="true"><Search size={19}/></span>
-								<div><span className="proof-journey-step-index">01 / Discover</span><h3>Find work worth doing.</h3><p>Choose an issue with a clear problem, a realistic scope, and a reason to care.</p></div>
-							</li>
-							<li className="proof-journey-step">
-								<span className="proof-journey-step-icon" aria-hidden="true"><FileCode2 size={19}/></span>
-								<div><span className="proof-journey-step-index">02 / Deliver</span><h3>Make the change reviewable.</h3><p>Plan the patch, capture validation and respect the maintainer's review process.</p></div>
-							</li>
-							<li className="proof-journey-step">
-								<span className="proof-journey-step-icon" aria-hidden="true"><CheckCircle2 size={19}/></span>
-								<div><span className="proof-journey-step-index">03 / Prove</span><h3>Keep evidence, not just activity.</h3><p>Connect the problem, the engineering decision and the upstream result.</p></div>
-							</li>
-						</ol>
-						<Link to="/demo" className="proof-journey-demo-link">Walk through the browser demo <ArrowRight size={17} aria-hidden="true"/></Link>
-					</div>
-					<article className="proof-artifact" aria-labelledby="proof-artifact-title">
-						<div className="proof-artifact-toolbar">
-							<span className="proof-artifact-source"><span className="proof-artifact-source-dot" aria-hidden="true"/> REAL UPSTREAM EXAMPLE</span>
-							<span className="proof-artifact-status"><GitMerge size={15} aria-hidden="true"/> Merged</span>
-						</div>
-						<div className="proof-artifact-content">
-							<div className="proof-artifact-repo">floating-ui / floating-ui <span>PR #3494</span></div>
-							<h3 id="proof-artifact-title">Restore iOS overlay scroll instantly</h3>
-							<p className="proof-artifact-description">A small, focused fix to prevent scroll restoration from animating when a page uses smooth scrolling.</p>
-							<div className="proof-artifact-code" role="group" aria-label="Before and after code from the merged pull request">
-								<div className="proof-artifact-code-label">THE ACTUAL CHANGE</div>
-								<div className="proof-artifact-code-row proof-artifact-removed"><span aria-hidden="true">−</span><code>window.scrollTo(scrollX, scrollY);</code></div>
-								<div className="proof-artifact-code-row proof-artifact-added"><span aria-hidden="true">+</span><code>{"window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });"}</code></div>
-							</div>
-							<div className="proof-artifact-evidence">
-								<div><span>Evidence</span><strong>Upstream merged PR</strong></div>
-								<div><span>Included</span><strong>Patch + changeset</strong></div>
-								<div><span>Merged</span><strong>Oct 26, 2026</strong></div>
-							</div>
-							<a className="proof-artifact-link" href="https://github.com/floating-ui/floating-ui/pull/3494" target="_blank" rel="noopener noreferrer">Inspect the real pull request <ArrowUpRight size={17} aria-hidden="true"/></a>
-						</div>
-					</article>
-				</div>
-				<p className="proof-journey-disclosure">The merged pull request publicly discloses ContributorOps-assisted preparation. This is one verified example, not a claimed merge rate. The interactive demo uses fictional scenarios.</p>
-			</Section>
-
-			<Section
-				id="how-it-works"
-				eyebrow="How it works"
-				title="From your first issue to lasting evidence."
-				description="ContributorOps follows a fixed intelligent path from discovery to career proof."
-			>
-				<div className="workflow-row">
-					{WORKFLOW.map((step, i) => (
-						<div key={step.num} className="workflow-step">
-							<div className="workflow-step-header">
-								<span className={`feature-icon-wrap ${step.color}`}>{step.icon}</span>
-								<span className="workflow-node">{step.num}</span>
-								{i < WORKFLOW.length - 1 && <ArrowRight size={14} style={{ marginLeft: "auto", opacity: 0.3 }} />}
-							</div>
-							<h3>{step.title}</h3>
-							<p>{step.desc}</p>
-						</div>
-					))}
-				</div>
-			</Section>
-
-			<Section
-				id="features"
-				eyebrow="Core features"
-				title="Intelligence modules for every stage of the contribution lifecycle."
-				description="Every module is aligned around real contributions becoming visible career leverage."
-			>
-				<div className="feature-grid">
-					{features.slice(0, 6).map((feature) => <FeatureCard key={feature.title} feature={feature} />)}
-				</div>
-				<div className="section-cta">
-					<Link to="/features" className="button-secondary"><Sparkles size={17} aria-hidden="true" /> Explore all features</Link>
-				</div>
-			</Section>
-
-			<Section
-				id="safety"
-				eyebrow="Safety-first automation"
-				title="Explicitly authorized by design."
-				description="ContributorOps separates planning from authority and refuses mass-commenting, mass-PR opening, deceptive activity, or unconstrained generated changes."
-			>
-				<div className="safety-mode-grid">
-					{[
-						{
-							num: "01",
-							title: "Research Mode",
-							body: "Discover issues, score opportunities, and generate plans with zero maintainer-facing writes.",
-							active: false,
-						},
-						{
-							num: "02",
-							title: "Interactive Approval",
-							body: "Prepare the exact action, inspect it, then use separate human approval capabilities for comments, branches, and draft PRs.",
-							active: false,
-						},
-						{
-							num: "03",
-							title: "Standing Exact-Patch Authorization",
-							body: "Operator-enabled queue execution is limited to pre-authored exact patches, live repository-policy checks, duplicate protection, daily caps, and draft PRs.",
-							active: true,
-						},
-					].map((mode) => (
-						<div key={mode.num} className={`safety-mode${mode.active ? " safety-mode-active" : ""}`}>
-							<span className="safety-mode-num">{mode.num}</span>
-							<h3>{mode.title}</h3>
-							<p>{mode.body}</p>
-						</div>
-					))}
-				</div>
-				<div className="section-cta">
-					<Link to="/safety" className="button-secondary"><ShieldCheck size={17} aria-hidden="true" /> Read full safety policy</Link>
-					<Link to="/demo" className="button-secondary"><Play size={17} aria-hidden="true" /> See authorization in the demo</Link>
-				</div>
-			</Section>
-
-			<Section
-				id="verified-result"
-				eyebrow="Verified upstream contribution"
-				title="From a focused change to a merged open-source PR."
-				description="A real, independently inspectable outcome — not a hypothetical score, invented testimonial, or claim about hiring results."
-			>
-				<div className="founder-preview-grid">
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">01</span>
-						<h3>Actual maintainer problem</h3>
-						<p>Floating UI's iOS overlay scroll restoration could animate unexpectedly when the document used smooth scrolling.</p>
-					</div>
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">02</span>
-						<h3>Reviewable patch</h3>
-						<p>A small scrollTo correction plus the project's required React package changeset — with explicit automation disclosure.</p>
-					</div>
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">03</span>
-						<h3>Merged upstream</h3>
-						<p>floating-ui/floating-ui PR #3494 merged October 26, 2026. The public PR records the scope, limitations, and outcome.</p>
-					</div>
-				</div>
-				<div className="section-cta">
-					<a href="https://github.com/floating-ui/floating-ui/pull/3494" target="_blank" rel="noreferrer" className="button-primary"><GitMerge size={17} aria-hidden="true" /> Inspect the merged PR</a>
-					<a href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/case-study-floating-ui-3494.md" target="_blank" rel="noreferrer" className="button-secondary"><BookOpen size={17} aria-hidden="true" /> Read the verified case study</a>
-				</div>
-			</Section>
-
-			<AudienceProof />
-
-			<Section
-				id="public-launch"
-				eyebrow="Public OSS launch"
-				title="Evaluate the product now. Hosted SaaS can come later."
-				description="The browser walkthrough, source, documentation, Codespaces path, security gates, and contribution workflow are public today. Hosted production accounts and billing remain clearly labeled future work."
-			>
-				<div className="founder-preview-grid">
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">01</span>
-						<h3>Browser demo</h3>
-						<p>Walk through Discover → Prepare → Validate → Authorize → Prove with fictional example data and no signup.</p>
-					</div>
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">02</span>
-						<h3>Run the real workspace</h3>
-						<p>Use Codespaces or the local quick start to inspect the actual React + Express product in demo-safe mode.</p>
-					</div>
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">03</span>
-						<h3>Inspect the evidence</h3>
-						<p>Architecture, ADRs, CI, CodeQL, dependency audits, Lighthouse budgets, and safety policy are public.</p>
-					</div>
-					<div className="founder-preview-card">
-						<span className="founder-preview-num">04</span>
-						<h3>Give useful feedback</h3>
-						<p>Open a focused issue, contribute a starter task, or share the recruiter brief instead of joining an artificial launch funnel.</p>
-					</div>
-				</div>
-				<div className="section-cta">
-					<Link to="/demo" className="button-primary"><Play size={17} aria-hidden="true" /> Try Browser Demo</Link>
-					<Link to="/launch" className="button-secondary"><ArrowUpRight size={17} aria-hidden="true" /> Open Launch Hub</Link>
-					<Link to="/contribute" className="button-secondary"><GitFork size={17} aria-hidden="true" /> Contribute</Link>
-				</div>
-			</Section>
-
-			<Section
-				id="cta"
-				eyebrow="Open-source project"
-				title="Build with ContributorOps, fork the workflow, or use it as proof of architecture thinking."
-				description="The repository is public, documented, safety-conscious, and designed to be extended by developers who care about better contribution workflows."
-			>
-				<div className="cta-panel">
-					<a href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer" className="button-primary"><Star size={17} aria-hidden="true" /> Star & Explore on GitHub</a>
-					<Link to="/docs" className="button-secondary"><BookOpen size={17} aria-hidden="true" /> Read the Engineering Docs</Link>
-				</div>
-			</Section>
-		</div>
-	);
+  return (
+    <div className="page dev-home">
+      <Hero />
+      <section className="dev-toolchain" aria-label="Technology stack">{TOOLCHAIN.map(tool => <span key={tool}>{tool}</span>)}</section>
+      <Section id="how-it-works" eyebrow="Contribution workflow" title={<>From a GitHub issue to <em>reviewable code.</em></>} description="Five deliberate steps. Explore the workflow in the browser or run the complete local workspace.">
+        <div className="dev-module-grid">{MODULES.map(({ icon: Icon, title, detail, to }) =>
+          <Link key={title} to={to} className="dev-module"><div className="dev-module-top"><Icon size={23} aria-hidden="true" /></div><h3>{title}</h3><p>{detail}</p><ArrowUpRight className="dev-card-arrow" size={18} aria-hidden="true" /></Link>
+        )}</div>
+      </Section>
+      <Section id="public-launch" eyebrow="Developer quickstart" title={<>Choose your <em>entry point.</em></>} description="No hosted account or GitHub token is required to evaluate the demo.">
+        <div className="dev-entry-grid">
+          <Link to="/demo" className="dev-entry"><div><Terminal size={23} aria-hidden="true" /><h3>Interactive walkthrough</h3><p>Exercise the contribution lifecycle with clearly marked fictional scenarios.</p></div><span>Launch demo <ArrowRight size={17} aria-hidden="true" /></span></Link>
+          <Link to="/try" className="dev-entry"><div><Code2 size={23} aria-hidden="true" /><h3>Local workspace</h3><p>Clone, install, and run the React product UI and Express API in demo-safe mode.</p></div><span>Setup guide <ArrowRight size={17} aria-hidden="true" /></span></Link>
+          <Link to="/docs" className="dev-entry"><div><BookOpen size={23} aria-hidden="true" /><h3>Engineering docs</h3><p>Read architecture, environment setup, permissions, and deployment guidance.</p></div><span>Read documentation <ArrowRight size={17} aria-hidden="true" /></span></Link>
+        </div>
+      </Section>
+      <Section id="safety" eyebrow="Trust boundaries" title={<>Models suggest. <em>People authorize.</em></>} description="ContributorOps separates reasoning from execution. It does not automate mass comments or PRs, and does not treat a generated plan as authority.">
+        <div className="dev-trust-grid">
+          <article><Search size={22} aria-hidden="true" /><h3>Research mode</h3><p>Read repository signals and prepare contribution plans without maintainer-facing writes.</p><span className="dev-state">Read only</span></article>
+          <article><ShieldCheck size={22} aria-hidden="true" /><h3>Interactive approval</h3><p>Inspect the exact comment, branch or draft PR payload before granting action-scoped approval.</p><span className="dev-state">Explicit approval</span></article>
+          <article><GitBranch size={22} aria-hidden="true" /><h3>Standing exact-patch queue</h3><p>Separately authorized, pre-authored bounded patches only; policy checks and scope drift fail closed. Not enabled by this website.</p><span className="dev-state">Operator gated</span></article>
+        </div>
+        <div className="dev-actions"><Link to="/safety" className="dev-secondary">Read the safety model <ArrowRight size={17} aria-hidden="true" /></Link><Link to="/quality" className="dev-secondary">Inspect quality gates <ArrowRight size={17} aria-hidden="true" /></Link></div>
+      </Section>
+      <Section id="verified-result" eyebrow="Upstream evidence" title={<>A real issue. A small fix. <em>A merged PR.</em></>} description="One publicly verifiable example—not a claimed success rate.">
+        <div className="dev-proof">
+          <div className="dev-proof-copy"><span className="dev-state"><GitMerge size={16} aria-hidden="true" /> Merged upstream</span><h3>floating-ui / floating-ui · #3494</h3><p>Prevent unintended animation during iOS overlay scroll restoration. The upstream PR discloses ContributorOps-assisted preparation and includes a patch changeset.</p><div className="dev-actions"><a className="dev-primary" href="https://github.com/floating-ui/floating-ui/pull/3494" target="_blank" rel="noopener noreferrer">Inspect actual PR <ArrowUpRight size={16} aria-hidden="true" /></a><a className="dev-secondary" href="https://github.com/ops-universe-hq/contributor-ops/blob/main/docs/case-study-floating-ui-3494.md" target="_blank" rel="noopener noreferrer">Case study <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
+          <div className="dev-diff" aria-label="Actual scroll restoration patch"><div className="dev-terminal-bar"><span>Scroll restoration</span><span>React · changeset</span></div><code className="dev-diff-remove">− window.scrollTo(scrollX, scrollY);</code><code className="dev-diff-add">+ {"window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });"}</code><p>See the upstream review and source diff for the complete context.</p></div>
+        </div>
+      </Section>
+      <Section id="cta" eyebrow="Built in the open" title={<>Help improve the <em>contribution workflow.</em></>} description="Report reproducible issues, propose a focused improvement, or review a documented engineering boundary. Hosted production accounts and billing remain future work.">
+        <div className="dev-actions"><Link to="/contribute" className="dev-primary">Find a contribution <ArrowRight size={17} aria-hidden="true" /></Link><a className="dev-secondary" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noopener noreferrer">View source <ArrowUpRight size={17} aria-hidden="true" /></a><Link to="/showcase" className="dev-secondary">Explore architecture</Link></div>
+      </Section>
+    </div>
+  );
 }

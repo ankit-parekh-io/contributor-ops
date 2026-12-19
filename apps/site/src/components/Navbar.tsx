@@ -1,59 +1,113 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, BookOpen, Command, GitBranch, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { BrandLogo } from "./BrandLogo";
-import { Monitor, Sun, Moon, House, Play, Briefcase, BarChart3, CheckCircle2, BookOpen, ShieldCheck, GitFork, Menu, X } from "lucide-react";
+import { ROUTE_META } from "./RouteMeta";
+import { docs } from "../data/docs";
 
-function GitHubIcon() {
-	return (
-		<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-			<path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z" />
-		</svg>
-	);
-}
+const REPO = "https://github.com/ops-universe-hq/contributor-ops";
+const PRIMARY = [
+  { to: "/", label: "Home" },
+  { to: "/features", label: "Features" },
+  { to: "/demo", label: "Demo" },
+  { to: "/try", label: "Quickstart" },
+  { to: "/docs", label: "Docs" },
+  { to: "/safety", label: "Safety" },
+  { to: "/contribute", label: "Contribute" },
+];
+const SEARCH_ENTRIES = [
+  ...Object.entries(ROUTE_META).map(([to, meta]) => ({ to, ...meta, keywords: PRIMARY.find(item => item.to === to)?.label ?? "" })),
+  ...docs.map(doc => ({ to: `/docs/${doc.slug}`, title: doc.title, description: doc.summary, keywords: doc.category })),
+];
 
 export function Navbar() {
-	const [menuOpen, setMenuOpen] = useState(false);
-	const location = useLocation();
-	const { choice, setChoice } = useTheme();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const { theme, choice, setChoice } = useTheme();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-	useEffect(() => {
-		setMenuOpen(false);
-	}, [location.pathname]);
+  function openSearch() {
+    const el = dialog.current;
+    if (!el || el.open) return;
+    trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setQuery("");
+    setMenuOpen(false);
+    el.showModal();
+    searchInput.current?.focus();
+  }
 
-	return (
-		<header className="navbar">
-			<div className="navbar-inner">
-				<Link to="/" className="brand"><BrandLogo /></Link>
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.current?.open) dialog.current.close();
+        else openSearch();
+      }
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [menuOpen]);
 
-				<nav id="site-navigation" className={`nav-links${menuOpen ? " nav-links-open" : ""}`} aria-label="Main navigation">
-					<NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><House size={16} aria-hidden="true" /><span>Home</span></NavLink>
-					<NavLink to="/demo" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><Play size={16} aria-hidden="true" /><span>Demo</span></NavLink>
-					<NavLink to="/showcase" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><Briefcase size={16} aria-hidden="true" /><span>Showcase</span></NavLink>
-					<NavLink to="/adoption" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><BarChart3 size={16} aria-hidden="true" /><span>Growth</span></NavLink>
-					<NavLink to="/quality" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><CheckCircle2 size={16} aria-hidden="true" /><span>Quality</span></NavLink>
-					<NavLink to="/docs" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><BookOpen size={16} aria-hidden="true" /><span>Docs</span></NavLink>
-					<NavLink to="/safety" className={({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`}><ShieldCheck size={16} aria-hidden="true" /><span>Safety</span></NavLink>
-				</nav>
+  useEffect(() => {
+    setMenuOpen(false);
+    if (dialog.current?.open) dialog.current.close();
+  }, [location.pathname]);
 
-				<div className="nav-end">
-					<a className="nav-github-btn" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noreferrer" aria-label="Star ContributorOps on GitHub" title="Star ContributorOps on GitHub">
-						<GitHubIcon /><span>Star</span>
-					</a>
-					<Link to="/contribute" className="nav-waitlist-btn"><GitFork size={16} aria-hidden="true" /> Contribute</Link>
-					<fieldset className="theme-selector">
-                    <legend>Theme</legend>
-                    {([{ value: "system", label: "System", Icon: Monitor }, { value: "light", label: "Light", Icon: Sun }, { value: "dark", label: "Dark", Icon: Moon }] as const).map(({ value, label, Icon }) => (
-                        <button key={value} type="button" aria-label={label + " theme"} aria-pressed={choice === value} title={label + " theme"} onClick={() => setChoice(value)}>
-                            <Icon size={17} aria-hidden="true" /><span>{label}</span>
-                        </button>
-                    ))}
-                </fieldset>
-					<button type="button" className="nav-hamburger" aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen((open) => !open)}>
-						{menuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
-					</button>
-				</div>
-			</div>
-		</header>
-	);
+  const term = query.trim().toLowerCase();
+  const results = SEARCH_ENTRIES.filter(({ title, description, to, keywords }) =>
+    !term || `${title} ${description} ${to} ${keywords}`.toLowerCase().includes(term)
+  );
+
+  return (
+    <header className="universe-header">
+      <div className="universe-nav">
+        <Link to="/" className="universe-brand" aria-label="ContributorOps home"><BrandLogo /></Link>
+        <nav id="site-navigation" className={`universe-links${menuOpen ? " is-open" : ""}`} aria-label="Primary navigation">
+          {PRIMARY.map(({ to, label }) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={() => setMenuOpen(false)} className={({ isActive }) => `universe-nav-link${isActive ? " is-active" : ""}`}>{label}</NavLink>
+          ))}
+          <NavLink to="/showcase" className="universe-more-link" onClick={() => setMenuOpen(false)}>Engineering showcase</NavLink>
+          <NavLink to="/quality" className="universe-more-link" onClick={() => setMenuOpen(false)}>Quality gates</NavLink>
+        </nav>
+        <div className="universe-controls">
+          <button type="button" className="universe-search-button" onClick={openSearch} aria-label="Search site (Control or Command K)">
+            <Search size={16} aria-hidden="true" /><span>Search</span><kbd><Command size={11} aria-hidden="true" />K</kbd>
+          </button>
+          <label className="universe-theme" title="Theme preference">
+            {theme === "dark" ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+            <select aria-label="Theme preference" value={choice} onChange={event => {
+              const value = event.target.value;
+              if (value === "light" || value === "dark" || value === "system") setChoice(value);
+            }}>
+              <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+            </select>
+          </label>
+          <a className="universe-github" aria-label="ContributorOps on GitHub" href={REPO} target="_blank" rel="noopener noreferrer"><GitBranch size={17} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={15} aria-hidden="true" /></a>
+          <button type="button" className="universe-menu" ref={menuButton} aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+      <dialog ref={dialog} className="universe-search-dialog" aria-labelledby="universe-search-heading" onClose={() => trigger.current?.focus()} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+        <div className="universe-search-inner">
+          <div className="universe-search-top"><h2 id="universe-search-heading">Search ContributorOps</h2><button type="button" className="universe-icon-button" onClick={() => dialog.current?.close()} aria-label="Close search"><X size={20} aria-hidden="true" /></button></div>
+          <label className="universe-search-input"><Search size={19} aria-hidden="true" /><input ref={searchInput} value={query} onChange={event => setQuery(event.target.value)} placeholder="Try quickstart, approvals, docs…" aria-label="Search pages" /></label>
+          <p className="universe-search-count" aria-live="polite">{results.length} matching pages</p>
+          <div className="universe-search-results">
+            {results.map(({ to, title, description }) => <Link key={to} to={to} onClick={() => dialog.current?.close()}><BookOpen size={17} aria-hidden="true" /><span><strong>{title}</strong><small>{description}</small></span><ArrowUpRight size={15} aria-hidden="true" /></Link>)}
+            {!results.length && <p>No matching pages. Try another term.</p>}
+          </div>
+        </div>
+      </dialog>
+    </header>
+  );
 }

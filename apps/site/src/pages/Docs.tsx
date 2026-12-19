@@ -21,8 +21,7 @@ export function Docs() {
 				<div className="docs-page-header">
 					<h1>Documentation</h1>
 					<p className="docs-page-intro">
-						Everything you need to understand ContributorOps — the product vision, architecture, developer setup,
-						deployment, safety model, monetization plan, and roadmap.
+						Start with the local development environment, explore the React UI and Express API, then inspect GitHub integration, authorization boundaries, deployment and testing.
 					</p>
 				</div>
 
@@ -42,9 +41,9 @@ export function Docs() {
 				<div className="docs-home-quickstart">
 					<h2>Quick start</h2>
 					<p>
-						New here? Start with <Link to="/docs/product-overview">Product Overview</Link>, then read the{" "}
-						<Link to="/docs/architecture">Architecture</Link> to understand the system and trust boundary before{" "}
-						<Link to="/docs/local-development">Local Development</Link> to run it locally.
+						New here? Use <Link to="/docs/local-development">Local Development</Link> to run the project, read the{" "}
+						<Link to="/docs/architecture">Architecture</Link> to understand the system, then examine the{" "}
+						<Link to="/safety">authorization model</Link> before connecting live GitHub credentials.
 					</p>
 				</div>
 			</div>

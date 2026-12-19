@@ -25,8 +25,8 @@ const PIPELINE = [
 		icon: <ShieldCheck size={20} />,
 	},
 	{
-		label: "Portfolio Proof",
-		sub: "Resume, LinkedIn, STAR",
+		label: "Contribution Evidence",
+		sub: "Upstream link, tests, review",
 		iconClass: "pipeline-icon-5",
 		icon: <BookOpen size={20} />,
 	},
@@ -55,7 +55,7 @@ export function Features() {
 						</span>
 					) as unknown as string
 				}
-				description="ContributorOps is a contribution intelligence layer first, and a career packaging layer second. Every module is designed to produce verifiable, human-approved output."
+				description="Explore the engineering workflow from repository signals to scoped, validated changes. Every external write requires its applicable authorization and policy checks."
 			>
 				{/* Intelligence pipeline visualization */}
 				<div className="pipeline-row">
@@ -100,15 +100,15 @@ export function Features() {
 			<Section
 				id="features-cta"
 				eyebrow="Next step"
-				title="Read the docs, then decide which plan fits."
-				description="The business site is documentation-first. Product execution happens in the ContributorOps application."
+				title="Inspect the implementation. Run it locally."
+				description="Review architecture, setup and trust boundaries, or run the local workspace with demo fixtures before connecting GitHub."
 			>
 				<div className="cta-panel">
 					<Link to="/docs" className="button-primary">
 						Read the Docs
 					</Link>
-					<Link to="/pricing" className="button-secondary">
-						See Pricing
+					<Link to="/try" className="button-secondary">
+						Local quickstart
 					</Link>
 				</div>
 			</Section>

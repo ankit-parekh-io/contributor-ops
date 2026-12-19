@@ -10,8 +10,8 @@ interface RouteMetaDefinition {
 
 export const ROUTE_META: Record<string, RouteMetaDefinition> = {
 	"/": {
-		title: "ContributorOps — Open-Source Contribution Intelligence",
-		description: "Discover better OSS work, prepare stronger pull requests, and turn real contributions into recruiter-readable proof of work.",
+		title: "ContributorOps — Developer contribution workflow",
+		description: "Discover relevant open-source issues, prepare reviewable patches, validate changes and retain verifiable evidence with explicit authorization.",
 	},
 	"/features": {
 		title: "Features — ContributorOps",
@@ -128,7 +128,7 @@ function getRouteMeta(pathname: string): RouteMetaDefinition {
 	}
 
 	return ROUTE_META[pathname] ?? {
-		title: "ContributorOps — Open-Source Contribution Intelligence",
+		title: "ContributorOps — Developer contribution workflow",
 		description: "Open-source contribution intelligence for stronger OSS work, explicitly authorized automation, and recruiter-readable engineering proof.",
 	};
 }

@@ -1,15 +1,4 @@
 import { Link } from "react-router-dom";
-
 export function PreviewBanner() {
-	return (
-		<div className="preview-banner" role="banner" aria-label="Launch status">
-			<span className="preview-banner-dot" aria-hidden="true" />
-			<span className="preview-banner-text">
-				<strong>Public OSS launch</strong> — the browser demo and source are live; hosted production accounts and billing are not live yet.
-			</span>
-			<Link to="/launch" className="preview-banner-cta">
-				Launch hub
-			</Link>
-		</div>
-	);
+  return <div className="universe-notice" aria-label="Project availability"><span><i aria-hidden="true" /> Open-source preview · browser demo and local workspace available</span><Link to="/launch">Release scope →</Link></div>;
 }

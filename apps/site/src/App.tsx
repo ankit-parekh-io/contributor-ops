@@ -36,8 +36,8 @@ function App() {
 				<RouteMeta />
 				<div className="site-shell">
 					<a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>Skip to main content</a>
-					<PreviewBanner />
 					<Navbar />
+					<PreviewBanner />
 					<main className="site-main" id="main-content" tabIndex={-1}>
 						<Routes>
 							<Route path="/" element={<Home />} />

@@ -1,42 +1,52 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, GitMerge, Search, FileCode2, ShieldCheck, Briefcase, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clipboard, GitBranch, ShieldCheck, Terminal } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
 
-const journey = [
-  { icon: Search, label: "Discover", detail: "Find a worthwhile issue" },
-  { icon: FileCode2, label: "Prepare", detail: "Plan a focused change" },
-  { icon: ShieldCheck, label: "Validate & authorize", detail: "Check quality and permissions" },
-  { icon: Briefcase, label: "Prove", detail: "Keep verifiable evidence" },
+const COMMANDS = [
+  "git clone https://github.com/ops-universe-hq/contributor-ops.git",
+  "cd contributor-ops",
+  "npm ci",
+  "npm run dev",
 ];
 
 export function Hero() {
+  const [status, setStatus] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(COMMANDS.join("\n"));
+      setStatus("Copied");
+      trackEvent("Hero CTA", { action: "copy_quickstart" });
+    } catch {
+      setStatus("Select and copy the commands.");
+    }
+  }
   return (
-    <section className="brand-hero" aria-labelledby="brand-hero-title">
-      <div className="brand-hero-copy">
-        <span className="brand-eyebrow"><span aria-hidden="true" /> Open-source contribution intelligence</span>
-        <h1 id="brand-hero-title">Build in the open.<br /><span>Prove what you ship.</span></h1>
-        <p>Find meaningful GitHub issues, deliver reviewable changes and turn real contributions into career evidence.</p>
-        <div className="brand-hero-actions">
-          <Link to="/demo" className="button-primary" onClick={() => trackEvent("Hero CTA", { action: "browser_demo" })}>Explore the demo <ArrowRight size={18} aria-hidden="true" /></Link>
-          <a className="button-secondary" href="https://github.com/ops-universe-hq/contributor-ops" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("Hero CTA", { action: "open_repository" })}><FileCode2 size={18} aria-hidden="true" /> View source</a>
+    <section className="dev-hero" aria-labelledby="dev-hero-title">
+      <div className="dev-hero-grid" aria-hidden="true" />
+      <div className="dev-hero-copy">
+        <Link className="dev-preview-pill" to="/launch"><span>Developer preview</span> Explore release scope <ArrowUpRight size={13} aria-hidden="true" /></Link>
+        <h1 id="dev-hero-title">Contribute with intent.<br /><em>Ship with evidence.</em></h1>
+        <p className="dev-lead">Find relevant open-source issues, scope a change, validate your patch, and keep a traceable record of the work you ship. You stay in control of every external write.</p>
+        <div className="dev-actions">
+          <Link to="/demo" className="dev-primary" onClick={() => trackEvent("Hero CTA", { action: "browser_demo" })}>Try interactive demo <ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link to="/try" className="dev-secondary"><Terminal size={18} aria-hidden="true" /> Run locally</Link>
         </div>
-        <p className="brand-hero-note"><ShieldCheck size={16} aria-hidden="true" /> Open source · No signup for demo · Policy-gated actions</p>
+        <div className="dev-trust"><span><ShieldCheck size={16} aria-hidden="true" /> Explicit approval</span><span><Check size={16} aria-hidden="true" /> No token for demo</span><span><GitBranch size={16} aria-hidden="true" /> Open source</span></div>
       </div>
-      <div className="brand-journey" aria-label="Illustrated contribution lifecycle">
-        <div className="brand-journey-heading"><span>THE CONTRIBUTION JOURNEY</span><span>Illustrative workflow</span></div>
-        <ol className="brand-journey-track">
-          {journey.map(({ icon: Icon, label, detail }, i) => (
-            <li key={label} style={{ animationDelay: `${120 + i * 100}ms` }}>
-              <span className="brand-journey-icon"><Icon size={23} aria-hidden="true" /></span>
-              <div><strong>{label}</strong><span>{detail}</span></div>
-              {i < journey.length - 1 && <ArrowRight className="brand-journey-arrow" size={18} aria-hidden="true" />}
-            </li>
-          ))}
-        </ol>
-        <a className="brand-journey-proof" href="https://github.com/floating-ui/floating-ui/pull/3494" target="_blank" rel="noopener noreferrer">
-          <GitMerge size={21} aria-hidden="true" /><span><strong>Real upstream proof</strong><small>Floating UI · PR #3494</small></span><span className="brand-merged"><CheckCircle2 size={15} aria-hidden="true" /> Merged</span><ArrowRight size={16} aria-hidden="true" />
-        </a>
+      <div className="dev-hero-visual">
+        <div className="dev-orbit" aria-hidden="true"><i /><i /><i /></div>
+        <div className="dev-terminal">
+          <div className="dev-terminal-bar"><div className="dev-terminal-dots" aria-hidden="true"><i /><i /><i /></div><span>contributor-ops / zsh</span><button type="button" className="dev-copy" onClick={copy} aria-label="Copy local quickstart commands">{status === "Copied" ? <Check size={16} aria-hidden="true" /> : <Clipboard size={16} aria-hidden="true" />}<span>{status === "Copied" ? "Copied" : "Copy"}</span></button></div>
+          <div className="dev-terminal-code"><p className="dev-terminal-comment"># Node.js 22+ · npm 10+ · Git</p>{COMMANDS.map((command) => <div key={command}><span aria-hidden="true">$ </span><code>{command}</code></div>)}</div>
+          <div className="dev-terminal-foot"><span><i aria-hidden="true" /> Local demo mode</span><span>No hosted account required</span></div>
+        </div>
+        <span className="dev-float dev-float-a"><SearchMark /> discover <small>issue signals</small></span>
+        <span className="dev-float dev-float-b"><ShieldCheck size={18} aria-hidden="true" /> authorize <small>human review</small></span>
+        <span className="dev-float dev-float-c"><GitBranch size={18} aria-hidden="true" /> prove <small>reviewable changes</small></span>
+        <p className="dev-copy-status" role="status">{status}</p>
       </div>
     </section>
   );
 }
+function SearchMark() { return <Terminal size={18} aria-hidden="true" />; }

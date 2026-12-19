@@ -15,6 +15,7 @@ import "./proof-journey.css";
 import "./feedback-states.css";
 import "./footer-redesign.css";
 import "./brand-storytelling.css";
+import "./universe-redesign.css";
 
 initAnalytics();
 
