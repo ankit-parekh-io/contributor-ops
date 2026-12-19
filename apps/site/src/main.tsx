@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { initAnalytics } from "./lib/analytics";
+import "@fontsource-variable/manrope";
 import "./styles.css";
 import "./engagement.css";
 import "./growth.css";
@@ -16,6 +17,7 @@ import "./feedback-states.css";
 import "./footer-redesign.css";
 import "./brand-storytelling.css";
 import "./universe-redesign.css";
+import "./universe-polish.css";
 
 initAnalytics();
 

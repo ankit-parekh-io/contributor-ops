@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="aurora">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
 		/>
 		<meta name="author" content="ContributorOps" />
 		<meta name="robots" content="index, follow, max-image-preview:large" />
-		<meta name="theme-color" content="#080d1c" />
+		<meta name="theme-color" content="#09081a" />
 		<meta name="application-name" content="ContributorOps" />
 
 		<meta property="og:title" content="ContributorOps — Developer contribution workflow" />
@@ -82,9 +82,12 @@
 							: window.matchMedia("(prefers-color-scheme: light)").matches
 								? "light"
 								: "dark";
+					var palette = localStorage.getItem("contributorops_palette");
+					if (palette !== "graphite" && palette !== "forest") palette = "aurora";
+					document.documentElement.dataset.palette = palette;
 					document.documentElement.dataset.theme = theme;
 					document.documentElement.dataset.themeChoice = stored === "light" || stored === "dark" ? stored : "system";
-					document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#080d1c" : "#f8fafc");
+					document.querySelector('meta[name="theme-color"]')?.setAttribute("content", palette === "graphite" ? (theme === "dark" ? "#0a0a0b" : "#fafafa") : palette === "forest" ? (theme === "dark" ? "#0b0e0a" : "#f6f4e9") : (theme === "dark" ? "#09081a" : "#f4f2fd"));
 				} catch (e) {}
 			})();
 		</script>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, BookOpen, Command, GitBranch, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Command, GitBranch, Menu, Moon, Palette as PaletteIcon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { BrandLogo } from "./BrandLogo";
 import { ROUTE_META } from "./RouteMeta";
@@ -25,7 +25,7 @@ export function Navbar() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const { theme, choice, setChoice } = useTheme();
+  const { theme, choice, setChoice, palette, setPalette } = useTheme();
   const dialog = useRef<HTMLDialogElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -82,6 +82,13 @@ export function Navbar() {
           <button type="button" className="universe-search-button" onClick={openSearch} aria-label="Search site (Control or Command K)">
             <Search size={16} aria-hidden="true" /><span>Search</span><kbd><Command size={11} aria-hidden="true" />K</kbd>
           </button>
+          <label className="universe-palette" title="Color palette">
+            <PaletteIcon size={17} aria-hidden="true" /><span>{palette[0].toUpperCase() + palette.slice(1)}</span>
+            <select aria-label="Color palette" value={palette} onChange={event => {
+              const value = event.target.value;
+              if (value === "aurora" || value === "graphite" || value === "forest") setPalette(value);
+            }}><option value="aurora">Aurora</option><option value="graphite">Graphite</option><option value="forest">Forest</option></select>
+          </label>
           <label className="universe-theme" title="Theme preference">
             {theme === "dark" ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
             <select aria-label="Theme preference" value={choice} onChange={event => {
